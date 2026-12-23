@@ -10,13 +10,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
+
       - name: Install dependencies
-        run: npm install firebase-admin nodemailer
+        run: |
+          rm -f package-lock.json
+          npm install firebase-admin @google-cloud/firestore nodemailer
+
+      - name: Verify dependencies
+        run: node -e "require('firebase-admin'); require('@google-cloud/firestore'); require('nodemailer'); console.log('deps ok')"
+
       - name: Write service account
-        run: echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' > serviceAccountKey.json
+        run: |
+          cat > serviceAccountKey.json << 'EOF'
+          ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          EOF
+
+      - name: Verify service account file
+        run: node -e "const fs=require('fs'); const j=JSON.parse(fs.readFileSync('serviceAccountKey.json','utf8')); console.log('project_id:', j.project_id); console.log('client_email:', j.client_email);"
+
       - name: Run notification engine
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
@@ -24,6 +39,7 @@ jobs:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           APP_URL: https://pvg-rgv.web.app
         run: node scripts/notifications.js
+
       - name: Cleanup
         if: always()
         run: rm -f serviceAccountKey.json
