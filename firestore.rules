@@ -1,0 +1,126 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function userEmail() { return request.auth.token.email; }
+    function emailPrefix() { return userEmail().split('@')[0]; }
+    function isOwner() { return signedIn() && userEmail() == 'Czheko2vaz@gmail.com'; }
+    function isAdmin() {
+      return signedIn() && (
+        userEmail() == 'Czheko2vaz@gmail.com' ||
+        userEmail() == 'allen.taylor0474@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(userEmail()))
+      );
+    }
+    function isCoordinator() {
+      return signedIn() && (
+        userEmail().matches('c00[1-8]@pvgrgv\\.invalid') ||
+        exists(/databases/$(database)/documents/coordinators/$(emailPrefix()))
+      );
+    }
+    function isVolunteer() {
+      return signedIn() && (
+        userEmail().matches('v[0-9]+@pvgrgv\\.invalid') ||
+        exists(/databases/$(database)/documents/volunteers/$(emailPrefix()))
+      );
+    }
+    function coordinatorDoc() {
+      return get(/databases/$(database)/documents/coordinators/$(emailPrefix())).data;
+    }
+    function coordCityIds() { return coordinatorDoc().cities; }
+    function currentUserId() {
+      return (isVolunteer() || isCoordinator()) ? emailPrefix() : userEmail();
+    }
+
+    match /directory/{id} {
+      allow read: if true;
+      allow write: if isAdmin() || isOwner() || isCoordinator();
+    }
+
+    match /config/main {
+      allow read: if true;
+      allow create: if isAdmin() || isOwner();
+      allow update: if isAdmin() || isOwner()
+        || (isCoordinator() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hospitals']));
+      allow delete: if isOwner();
+    }
+
+    match /admins/{email} {
+      allow read: if signedIn();
+      allow create, update, delete: if isOwner();
+    }
+
+    match /volunteers/{id} {
+      allow read: if signedIn();
+      allow create: if isAdmin() || isOwner();
+      allow update: if isAdmin() || isOwner()
+        || (isCoordinator() && resource.data.cityId in coordCityIds())
+        || (isVolunteer() && emailPrefix() == id
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['photo','awayWeeks','fcmTokens','emailLang','pushEnabled']));
+      allow delete: if isAdmin() || isOwner();
+    }
+
+    match /coordinators/{id} {
+      allow read: if signedIn();
+      allow create: if isOwner();
+      allow update: if isOwner()
+        || (isCoordinator() && emailPrefix() == id
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','phone','email','photo','fcmTokens','emailLang','pushEnabled']));
+      allow delete: if isOwner();
+    }
+
+    match /schedules/{id} {
+      allow read: if signedIn();
+      allow create: if isAdmin() || isOwner()
+        || (isCoordinator() && request.resource.data.cityId in coordCityIds());
+      allow update: if isAdmin() || isOwner()
+        || (isCoordinator() && resource.data.cityId in coordCityIds())
+        || (isVolunteer() && (
+              (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['confirmedBy'])
+                && emailPrefix() in resource.data.pairIds
+                && request.resource.data.confirmedBy.diff(resource.data.confirmedBy).affectedKeys().hasOnly([emailPrefix()]))
+              ||
+              (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['claimRequests'])
+                && request.resource.data.claimRequests.diff(resource.data.claimRequests).affectedKeys().hasOnly([emailPrefix()]))
+            ));
+      allow delete: if isAdmin() || isOwner()
+        || (isCoordinator() && resource.data.cityId in coordCityIds());
+    }
+
+    match /declines/{id} {
+      allow read: if signedIn();
+      allow create: if isAdmin() || isOwner() || isCoordinator()
+        || (isVolunteer() && request.resource.data.volId == emailPrefix());
+      allow update: if isAdmin() || isOwner() || isCoordinator();
+      allow delete: if isAdmin() || isOwner() || isCoordinator()
+        || (isVolunteer() && resource.data.volId == emailPrefix());
+    }
+
+    match /reports/{id} {
+      allow read: if signedIn();
+      allow create, update: if signedIn();
+    }
+
+    match /notifications/{id} {
+      allow read: if signedIn() && (
+        isAdmin() || isOwner() ||
+        resource.data.userId == currentUserId() ||
+        (isCoordinator() && resource.data.cityId in coordCityIds())
+      );
+      allow create, delete: if isAdmin() || isOwner();
+      allow update: if isAdmin() || isOwner()
+        || (resource.data.userId == currentUserId()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read','dismissed','superseded']));
+    }
+
+    match /audit/{id} {
+      allow read: if isAdmin() || isOwner();
+      allow create: if signedIn();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
