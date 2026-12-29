@@ -39,15 +39,21 @@ self.addEventListener('notificationclick', (event) => {
   );
 });
 
-const CACHE_NAME = 'pvg-shell-v1';
+const CACHE_NAME = 'pvg-shell-v5';
 self.addEventListener('install', () => { self.skipWaiting(); });
-self.addEventListener('activate', (event) => { event.waitUntil(clients.claim()); });
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.map(k => caches.delete(k)));
+    await clients.claim();
+  })());
+});
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== location.origin) return;
   event.respondWith(
-    fetch(event.request).then((res) => {
+    fetch(event.request, { cache: 'no-store' }).then((res) => {
       if (res && res.status === 200 && (url.pathname === '/' || url.pathname === '/index.html')) {
         const copy = res.clone();
         caches.open(CACHE_NAME).then((c) => c.put('/index.html', copy)).catch(() => {});

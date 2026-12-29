@@ -4,33 +4,37 @@ service cloud.firestore {
 
     function signedIn() { return request.auth != null; }
     function userEmail() { return request.auth.token.email; }
-    function emailPrefix() { return userEmail().split('@')[0]; }
-    function isOwner() { return signedIn() && userEmail() == 'Czheko2vaz@gmail.com'; }
+    function emailLower() { return userEmail().lower(); }
+    function emailPrefix() { return emailLower().split('@')[0]; }
+    function isOwner() { return signedIn() && emailLower() == 'czheko2vaz@gmail.com'; }
     function isAdmin() {
       return signedIn() && (
-        userEmail() == 'Czheko2vaz@gmail.com' ||
-        userEmail() == 'allen.taylor0474@gmail.com' ||
-        exists(/databases/$(database)/documents/admins/$(userEmail()))
+        emailLower() == 'czheko2vaz@gmail.com' ||
+        emailLower() == 'allen.taylor0474@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(emailLower()))
       );
     }
     function isCoordinator() {
       return signedIn() && (
-        userEmail().matches('c00[1-8]@pvgrgv\\.invalid') ||
+        emailLower().matches('c00[1-8]@pvgrgv\\.invalid') ||
         exists(/databases/$(database)/documents/coordinators/$(emailPrefix()))
-      );
-    }
-    function isVolunteer() {
-      return signedIn() && (
-        userEmail().matches('v[0-9]+@pvgrgv\\.invalid') ||
-        exists(/databases/$(database)/documents/volunteers/$(emailPrefix()))
       );
     }
     function coordinatorDoc() {
       return get(/databases/$(database)/documents/coordinators/$(emailPrefix())).data;
     }
+    function isOverseer() {
+      return isCoordinator() && coordinatorDoc().isOverseer == true;
+    }
+    function isVolunteer() {
+      return signedIn() && (
+        emailLower().matches('v[0-9]+@pvgrgv\\.invalid') ||
+        exists(/databases/$(database)/documents/volunteers/$(emailPrefix()))
+      );
+    }
     function coordCityIds() { return coordinatorDoc().cities; }
     function currentUserId() {
-      return (isVolunteer() || isCoordinator()) ? emailPrefix() : userEmail();
+      return (isVolunteer() || isCoordinator()) ? emailPrefix() : emailLower();
     }
 
     match /directory/{id} {
@@ -42,13 +46,17 @@ service cloud.firestore {
       allow read: if true;
       allow create: if isAdmin() || isOwner();
       allow update: if isAdmin() || isOwner()
-        || (isCoordinator() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hospitals']));
+        || (isCoordinator() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hospitals']))
+        || (isOverseer() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['weeklyMessage']));
       allow delete: if isOwner();
     }
 
     match /admins/{email} {
       allow read: if signedIn();
-      allow create, update, delete: if isOwner();
+      allow create, delete: if isOwner();
+      allow update: if isOwner()
+        || (isAdmin() && emailLower() == email
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fcmTokens','emailLang','pushEnabled','name']));
     }
 
     match /volunteers/{id} {
@@ -57,7 +65,7 @@ service cloud.firestore {
       allow update: if isAdmin() || isOwner()
         || (isCoordinator() && resource.data.cityId in coordCityIds())
         || (isVolunteer() && emailPrefix() == id
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['photo','awayWeeks','fcmTokens','emailLang','pushEnabled']));
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['photo','awayWeeks','awayDates','fcmTokens','emailLang','pushEnabled']));
       allow delete: if isAdmin() || isOwner();
     }
 
@@ -66,23 +74,29 @@ service cloud.firestore {
       allow create: if isOwner();
       allow update: if isOwner()
         || (isCoordinator() && emailPrefix() == id
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','phone','email','photo','fcmTokens','emailLang','pushEnabled']));
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','phone','email','photo','fcmTokens','emailLang','pushEnabled','onCallWeeks']));
       allow delete: if isOwner();
     }
 
     match /schedules/{id} {
       allow read: if signedIn();
       allow create: if isAdmin() || isOwner()
-        || (isCoordinator() && request.resource.data.cityId in coordCityIds());
+        || (isCoordinator() && request.resource.data.cityId in coordCityIds())
+        || (isVolunteer() && request.resource.data.status == 'pending_approval'
+            && request.resource.data.pairIds.size() == 0
+            && request.resource.data.cityId == get(/databases/$(database)/documents/volunteers/$(emailPrefix())).data.cityId);
       allow update: if isAdmin() || isOwner()
         || (isCoordinator() && resource.data.cityId in coordCityIds())
         || (isVolunteer() && (
               (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['confirmedBy'])
                 && emailPrefix() in resource.data.pairIds
-                && request.resource.data.confirmedBy.diff(resource.data.confirmedBy).affectedKeys().hasOnly([emailPrefix()]))
+                && (!('confirmedBy' in resource.data) || resource.data.confirmedBy.diff(request.resource.data.get('confirmedBy', {})).affectedKeys().hasOnly([emailPrefix()]))
+                && (!('confirmedBy' in request.resource.data) || request.resource.data.confirmedBy.diff(resource.data.get('confirmedBy', {})).affectedKeys().hasOnly([emailPrefix()]))
+              )
               ||
               (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['claimRequests'])
-                && request.resource.data.claimRequests.diff(resource.data.claimRequests).affectedKeys().hasOnly([emailPrefix()]))
+                && request.resource.data.claimRequests.diff(resource.data.get('claimRequests', {})).affectedKeys().hasOnly([emailPrefix()])
+              )
             ));
       allow delete: if isAdmin() || isOwner()
         || (isCoordinator() && resource.data.cityId in coordCityIds());
@@ -108,10 +122,18 @@ service cloud.firestore {
         resource.data.userId == currentUserId() ||
         (isCoordinator() && resource.data.cityId in coordCityIds())
       );
-      allow create, delete: if isAdmin() || isOwner();
+      allow create: if signedIn();
+      allow delete: if isAdmin() || isOwner();
       allow update: if isAdmin() || isOwner()
         || (resource.data.userId == currentUserId()
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read','dismissed','superseded']));
+    }
+
+    match /announcements/{id} {
+      allow read: if signedIn();
+      allow create: if isCoordinator() || isAdmin() || isOwner();
+      allow update, delete: if isAdmin() || isOwner()
+        || (isCoordinator() && resource.data.cityId in coordCityIds());
     }
 
     match /audit/{id} {
