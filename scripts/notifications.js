@@ -143,13 +143,14 @@ async function dumpCollection(name) {
 
 (async () => {
   const { today, hour } = chicagoParts();
-  const [configSnap, vols, coords, schedules, declines, reports] = await Promise.all([
+  const [configSnap, vols, coords, schedules, declines, reports, adminsSnap] = await Promise.all([
     db.doc('config/main').get(),
     dumpCollection('volunteers'),
     dumpCollection('coordinators'),
     dumpCollection('schedules'),
     dumpCollection('declines'),
-    dumpCollection('reports')
+    dumpCollection('reports'),
+    db.collection('admins').get()
   ]);
   const config = configSnap.exists ? configSnap.data() : {};
   const hospitals = config.hospitals || {};
@@ -157,7 +158,8 @@ async function dumpCollection(name) {
   const coordsById = {}; coords.forEach(c => coordsById[c.id] = c);
   const declinesMap = {}; declines.forEach(d => { declinesMap[d.shiftId + '_' + d.volId] = d; });
   const reportsMap = {}; reports.forEach(r => { reportsMap[r.id] = r; });
-  const admins = vols.filter(v => v.isAdmin && v.active);
+  const admins = [];
+  adminsSnap.forEach(d => { const x = d.data(); x.id = x.email || d.id; x.email = x.email || d.id; admins.push(x); });
 
   const cityHosp = (cityId) => {
     const arr = hospitals[cityId] || [];
@@ -359,5 +361,55 @@ async function dumpCollection(name) {
     }
   }
 
+  // ============ SCANNER FOR APP-CREATED NOTIFICATIONS ============
+  const adminByEmail = {};
+  admins.forEach(a => { adminByEmail[(a.email || a.id || '').toLowerCase()] = a; });
+  const allNotifs = await db.collection('notifications').get();
+  let scannedSent = 0;
+  for (const doc of allNotifs.docs) {
+    const n = doc.data();
+    if (n.sentPush !== undefined || n.processedAt) continue;
+    if (n.dismissed) continue;
+    if (n.expiresAt && n.expiresAt < today) continue;
+    const uid = String(n.userId || '').toLowerCase();
+    if (!uid) continue;
+    const user = volsById[uid] || coordsById[uid] || adminByEmail[uid];
+    if (!user) continue;
+    const tokens = tokensOf(user);
+    const email = emailOf(user);
+    const lang = emailLangOf(user, 'en');
+    const title = lang === 'es' ? (n.titleEs || n.titleEn || 'PVG Scheduler') : (n.titleEn || n.titleEs || 'PVG Scheduler');
+    const body = lang === 'es' ? (n.bodyEs || n.bodyEn || '') : (n.bodyEn || n.bodyEs || '');
+    let pushOk = 0;
+    if (tokens.length) {
+      try {
+        const res = await messaging.sendEachForMulticast({
+          tokens,
+          notification: { title: n.titleEn || title, body: n.bodyEn || body },
+          data: { type: String(n.type||''), shiftId: String(n.shiftId||''), url: APP_URL },
+          webpush: { fcmOptions: { link: APP_URL } }
+        });
+        pushOk = res.successCount || 0;
+      } catch (e) { console.error('scan push fail:', e.message); }
+    }
+    let emailSent = false;
+    if (email) {
+      emailSent = await sendEmail({
+        to: email,
+        subject: title,
+        html: buildEmailHtml({ title, body, buttonLabel: lang === 'es' ? 'Abrir PVG Scheduler' : 'Open PVG Scheduler', lang })
+      });
+    }
+    await doc.ref.update({
+      sentPush: pushOk > 0,
+      sentEmail: emailSent,
+      pushSuccess: pushOk,
+      pushFail: tokens.length - pushOk,
+      processedAt: new Date().toISOString()
+    });
+    scannedSent++;
+  }
+  if (scannedSent > 0) console.log('Processed ' + scannedSent + ' app-created notifications');
+  
   console.log(`Notifications run complete (${today} ${hour}:00 Chicago). Sent/queued: ${sentCount}`);
 })().catch(err => { console.error(err); process.exit(1); });
