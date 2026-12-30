@@ -42,4 +42,4 @@ firebase-debug.*.log
 # ============ OS / EDITOR ============
 .DS_Store
 Thumbs.db
-*.swp
+*.swpscripts/*.bak* 

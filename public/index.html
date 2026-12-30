@@ -310,6 +310,12 @@ label{display:block;font-size:.88em;color:var(--text-secondary);margin-bottom:6p
 
 /* PATCH12 PART2I */
 @keyframes obSlideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* PATCH12 PART2J */
+.kv .pill{font-size:0.72em !important;padding:2px 8px !important;line-height:1 !important;}
+.modal{transition:opacity 0.2s ease;}
+#howtoOverlay .modal{animation:guideFadeIn 0.25s ease;}
+@keyframes guideFadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
 </style>
 </head>
 <body>
@@ -1366,55 +1372,42 @@ function showStaffLoginForm(){
 function setStaffRole(r){ if(r==='owner' && !state.showOwnerLogin) return; state.staffLoginRole=r; state.selectedStaffId=null; var form=$('#loginForm'); if(form){ showStaffLoginForm(); } else renderLogin(); }
 function renderStaffFields(){
   var el=$('#staffFields'); if(!el) return;
-  var dir = Array.isArray(state.directory) ? state.directory : [];
-  state.selectedStaffId = state.selectedStaffId || null;
-
+  var ae=document.activeElement;
+  var aid=(ae&&ae.id)?ae.id:null;
+  var aval=(ae&&ae.tagName==='INPUT')?ae.value:null;
+  var html='';
   if(state.staffLoginRole==='coordinator'){
-    var list = dir.filter(function(d){ return d.type==='coordinator' && d.active!==false; });
-    if(!list.length){
-      var coords = (state.coords && state.coords.length) ? state.coords : DEFAULT_COORDS;
-      list = coords.map(function(c){ return {id:c.id, name:c.name, cities:c.cities, active:true, type:'coordinator'}; });
-    }
-    list.sort(function(a,b){ return (a.name||'').localeCompare(b.name||''); });
-    var sel = state.selectedStaffId || '';
-    if(sel && !list.some(function(c){ return c.id===sel; })) { sel=''; state.selectedStaffId=null; }
-    var cards = list.map(function(c){
-      var cityName = (c.cityId && cityObj(c.cityId).name) || (c.cities && c.cities.length ? cityObj(c.cities[0]).name : '');
-      return '<button type="button" class="vol-card'+(sel===c.id?' selected':'')+'" data-staff-id="'+esc(c.id)+'" onclick="selectStaffCard(\''+esc(c.id)+'\',this,\'sCoord\')">'+
-        '<span><strong>'+esc(c.name)+'</strong>'+(cityName?'<div class="muted">'+esc(cityName)+'</div>':'')+'</span>'+
-        '<span class="pill '+(sel===c.id?'confirmed':'info')+'" style="margin-left:auto">'+(sel===c.id?'✓ Selected':'Tap to select')+'</span></button>';
-    }).join('');
-    el.innerHTML='<div><label>'+t('staff.coordinator')+'</label><div class="vol-list staff-card-list" id="staffCardList">'+cards+'</div><input type="hidden" id="sCoord" value="'+esc(sel)+'"></div>'+
-      '<div style="margin-top:10px"><label>'+t('login.pw')+'</label>'+pwInputHTML('sCoordPass')+'</div>'+
-      '<button class="btn full" style="margin-top:10px" onclick="doCoordLogin()">'+t('login.btn')+'</button>';
+    var list=state.directory.filter(function(d){return d.type==='coordinator'&&d.active!==false;});
+    if(!list.length) list=DEFAULT_COORDS.map(function(c){return {id:c.id,name:c.name,active:true,type:'coordinator'};});
+    list.sort(function(a,b){return (a.name||'').localeCompare(b.name||'');});
+    if(!state.staffCoordSel) state.staffCoordSel=list.length?list[0].id:'';
+    var cards=list.map(function(c){ return '<button type="button" class="btn secondary staff-card'+(state.staffCoordSel===c.id?' active':'')+'" onclick="setStaffCoord(\''+esc(c.id)+'\')"><span>'+esc(c.name)+'</span><span class="staff-arrow">'+(state.staffCoordSel===c.id?icon('check'):icon('chevronRight'))+'</span></button>'; }).join('');
+    html='<input type="hidden" id="sCoord" value="'+esc(state.staffCoordSel)+'"><label>'+t('staff.coordinator')+'</label><div class="role-card" style="max-width:none;margin:0 0 10px">'+cards+'</div><div><label>'+t('login.pw')+'</label>'+pvgPwInput('sCoordPass')+'</div><button class="btn full" onclick="doCoordLogin()">'+t('login.btn')+'</button>';
   } else if(state.staffLoginRole==='admin'){
-    var list2 = dir.filter(function(d){ return d.type==='admin' && d.active!==false; });
-    if(!list2.length){
-      var admins = (state.admins && state.admins.length) ? state.admins : DEFAULT_ADMINS;
-      list2 = admins.map(function(a){ return {id:a.email||a.id, name:a.name, email:a.email||a.id, active:true, type:'admin'}; });
-    }
-    var sel2 = state.selectedStaffId || '';
-    if(sel2 && !list2.some(function(a){ return (a.id||a.email)===sel2; })) { sel2=''; state.selectedStaffId=null; }
-    var cards2 = list2.map(function(a){
-      var aid = a.id || a.email;
-      return '<button type="button" class="vol-card'+(sel2===aid?' selected':'')+'" data-staff-id="'+esc(aid)+'" onclick="selectStaffCard(\''+esc(aid)+'\',this,\'sAdmin\')">'+
-        '<span><strong>'+esc(a.name||a.email)+'</strong><div class="muted">'+esc(a.email||a.id||'')+'</div></span>'+
-        '<span class="pill '+(sel2===aid?'confirmed':'info')+'" style="margin-left:auto">'+(sel2===aid?'✓ Selected':'Tap to select')+'</span></button>';
-    }).join('');
-    el.innerHTML='<div><label>'+t('staff.admin')+'</label><div class="vol-list staff-card-list" id="staffCardList">'+cards2+'</div><input type="hidden" id="sAdmin" value="'+esc(sel2)+'"></div>'+
-      '<div style="margin-top:10px"><label>'+t('login.pw')+'</label>'+pwInputHTML('sAdminPass')+'</div>'+
-      '<button class="btn full" style="margin-top:10px" onclick="doAdminLogin()">'+t('login.btn')+'</button>';
+    html='<div><label>'+t('admin.vol.email')+'</label><input id="sAdminEmail" type="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="you@example.com"></div><div><label>'+t('login.pw')+'</label>'+pvgPwInput('sAdminPass')+'</div><button class="btn full" onclick="doAdminLogin()">'+t('login.btn')+'</button>';
   } else {
-    el.innerHTML='<div><label>'+t('login.pw.owner')+'</label>'+pwInputHTML('sOwnerPass')+'</div>'+
-      '<button class="btn full" style="margin-top:10px" onclick="doOwnerMasterLogin()">'+t('login.btn')+'</button>'+
-      '<div class="muted">'+t('login.hint.owner')+'</div>';
+    html='<div><label>'+t('login.pw.owner')+'</label>'+pvgPwInput('sOwnerPass')+'</div><button class="btn full" onclick="doOwnerMasterLogin()">'+t('login.btn')+'</button><div class="muted">'+t('login.hint.owner')+'</div>';
   }
+  el.innerHTML=html;
+  if(aid){ var ne=document.getElementById(aid); if(ne&&aval!==null&&ne.tagName==='INPUT'){ try{ne.focus();}catch(e){} ne.value=aval; } }
 }
 function setStaffCoord(id){ state.staffCoordSel=id; renderStaffFields(); }
 function setStaffAdmin(id){ state.staffAdminSel=id; renderStaffFields(); }
 
 function doCoordLogin(){ var id=($('#sCoord').value||'').trim(); var pw=($('#sCoordPass').value||'').trim(); if(!id) return toast(t('staff.selectCoord')); localStorage.removeItem('pvg.ownerSession'); state.ownerSession=false; state.ownerUnlocked=false; auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(function(){ return auth.signInWithEmailAndPassword(id+'@pvgrgv.invalid',pw); }).catch(function(){ toast(t('login.err.pw')); }); }
-function doAdminLogin(){ var email=($('#sAdmin').value||'').trim(); var pw=($('#sAdminPass').value||'').trim(); if(!email) return toast(t('staff.selectAdmin')); localStorage.removeItem('pvg.ownerSession'); state.ownerSession=false; state.ownerUnlocked=false; auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(function(){ return auth.signInWithEmailAndPassword(email,pw); }).catch(function(){ toast(t('login.err.pw')); }); }
+function doAdminLogin(){
+  var emailEl=document.getElementById('sAdminEmail');
+  var email=(emailEl?emailEl.value:'').trim().toLowerCase();
+  var pwEl=document.getElementById('sAdminPass');
+  var pw=(pwEl?pwEl.value:'').trim();
+  if(!email||email.indexOf('@')===-1) return toast('Enter your email');
+  if(!pw) return toast('Enter your password');
+  localStorage.removeItem('pvg.ownerSession');
+  state.ownerSession=false; state.ownerUnlocked=false;
+  auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(function(){
+    return auth.signInWithEmailAndPassword(email,pw);
+  }).catch(function(){ toast(t('login.err.pw')); });
+}
 function doOwnerMasterLogin(){ var pw=($('#sOwnerPass').value||'').trim(); if(!pw) return toast(t('login.err.pw')); state.ownerSession=true; state.ownerUnlocked=true; localStorage.setItem('pvg.ownerSession','1'); auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(function(){ return auth.signInWithEmailAndPassword('Czheko2vaz@gmail.com',pw); }).catch(function(){ state.ownerSession=false; state.ownerUnlocked=false; localStorage.removeItem('pvg.ownerSession'); toast(t('login.err.pw')); }); }
 
 function staffNameForEmail(email){ var e=(email||'').toLowerCase(); for(var i=0;i<DEFAULT_ADMINS.length;i++) if((DEFAULT_ADMINS[i].email||'').toLowerCase()===e) return DEFAULT_ADMINS[i].name; for(var j=0;j<state.admins.length;j++) if(((state.admins[j].email||state.admins[j].id)||'').toLowerCase()===e) return state.admins[j].name; return email; }
@@ -1741,7 +1734,7 @@ function volHome(v){
   var weeklyMsgHTML=weeklyMessageCardForVolunteer();
   var onCallHTML=onCallBannerForVolunteer(v.cityId);
   var announcementsHTML=announcementsCardForVolunteer(v.cityId);
-  return '<div class="app"><div class="home-header"><div><div class="home-greeting">'+t('home.greeting',{name:(v.name||'').split(' ')[0]})+'</div><div class="home-city">'+esc(cityName)+'</div></div><div class="home-actions">'+regionChip()+'<button class="btn secondary small" onclick="logout()">'+t('home.logout')+'</button></div></div>'+
+  return '<div class="app"><div class="home-header"><div><div class="home-greeting">'+t('home.greeting',{name:(v.name||'').split(' ')[0]})+'</div><div class="home-city">'+esc(cityName)+'</div></div><div class="home-actions">'+regionChip()+'</div></div>'+
     weeklyMsgHTML+
     onCallHTML+
     heroHTML+
@@ -1973,6 +1966,7 @@ function coordCityPills(c){
 function coordHome(c){
   var cityId=state.coordCity||c.cities[0];
   var cityName=cityObj(cityId).name;
+  var firstName=((state.session&&state.session.name)||'').split(' ')[0]||'Coordinator';
   var schedules=state.schedules.filter(function(s){return s.cityId===cityId&&s.status==='approved';});
   var today=todayInTZ();
   var futureShifts=schedules.filter(function(s){return s.weekEnd>=today;});
@@ -1992,7 +1986,7 @@ function coordHome(c){
     ?'<div class="card stack oncall-card" style="margin-bottom:12px;border-left:4px solid var(--info);background:linear-gradient(90deg,var(--tint-open) 0%,var(--surface) 45%)"><div class="row between"><span style="font-size:0.9em">'+icon('phone')+' '+(state.lang==='es'?'Est\u00e1s de turno esta semana':'You are on-call this week')+'</span><button class="btn secondary xs" onclick="toggleOnCallWeek(\''+esc(c.id)+'\',\''+esc(ws)+'\')">'+(state.lang==='es'?'Quitar':'Remove')+'</button></div></div>'
     :'<div class="card stack" style="margin-bottom:12px"><div class="row between"><span class="muted" style="font-size:0.9em">'+icon('phone')+' '+(state.lang==='es'?'No est\u00e1s de turno esta semana':'You are not on-call this week')+'</span><button class="btn secondary xs" onclick="toggleOnCallWeek(\''+esc(c.id)+'\',\''+esc(ws)+'\')">'+(state.lang==='es'?'Marcar de turno':'Mark on-call')+'</button></div></div>';
   var cityAnns=state.announcements.filter(function(a){ return (c.cities||[]).indexOf(a.cityId)!==-1; });
-  var annSection='<div class="card stack"><div class="row between"><h3 class="h3">'+(state.lang==='es'?'Anuncios':'Announcements')+'</h3><button class="btn secondary xs" onclick="openAddAnnouncementModal()">+ '+(state.lang==='es'?'Nuevo':'New')+'</button></div>';
+  var annSection='<div class="card stack" style="margin-bottom:12px"><div class="row between"><h3 class="h3">'+(state.lang==='es'?'Anuncios':'Announcements')+'</h3><button class="btn secondary xs" onclick="openAddAnnouncementModal()">+ '+(state.lang==='es'?'Nuevo':'New')+'</button></div>';
   if(cityAnns.length){
     annSection+=cityAnns.map(function(a){
       return '<div class="kv"><span style="flex:1;font-size:0.92em">'+esc(a.text)+'<div class="muted" style="font-size:0.78em;margin-top:2px">'+esc(cityObj(a.cityId).name)+'</div></span><button class="btn secondary xs" onclick="deleteAnnouncement(\''+esc(a.id)+'\')" aria-label="Delete">'+icon('x')+'</button></div>';
@@ -2001,7 +1995,7 @@ function coordHome(c){
     annSection+='<div class="muted" style="font-size:0.85em">'+(state.lang==='es'?'No hay anuncios':'No announcements yet')+'</div>';
   }
   annSection+='</div>';
-  return '<div class="app"><div class="screen-head"><h2 class="h2">'+t('action.overview')+' \u2014 '+esc(cityName)+'</h2><div class="home-actions">'+regionChip()+'<button class="btn secondary small" onclick="logout()">'+t('home.logout')+'</button></div></div>'+coordCityPills(c)+onCallCard+urgentBanner+unreadBanner+'<div class="action-center-grid"><button class="action-card '+(coverage>=100?'good':'warn')+'" onclick="navTo(\'schedule\')"><div class="ac-label">'+t('action.coverage')+'</div><div class="ac-value">'+coverage+'%</div></button><button class="action-card '+(pending>0?'warn':'good')+'" onclick="navTo(\'approvals\')"><div class="ac-label">'+t('action.pending')+'</div><div class="ac-value">'+pending+'</div></button><button class="action-card '+(needsReplace>0?'danger':'good')+'" onclick="navTo(\'schedule\')"><div class="ac-label">'+t('action.needsReplace')+'</div><div class="ac-value">'+needsReplace+'</div></button><button class="action-card '+(missingReports>0?'warn':'good')+'" onclick="openMissingReportsModal()"><div class="ac-label">'+t('action.missingReports')+'</div><div class="ac-value">'+missingReports+'</div></button></div>'+annSection+'<div class="card stack"><h3 class="h3">'+t('coord.contact')+'</h3><div class="muted">'+esc(c.name)+' \u2014 '+esc((c.cities||[]).map(function(id){return cityObj(id).name;}).join(', '))+'</div>'+(c.phone?'<div class="mini-fact">'+icon('phone')+'<strong>'+esc(c.phone)+'</strong></div>':'')+'</div></div>';
+  return '<div class="app"><div class="screen-head"><h2 class="h2">Welcome, '+esc(firstName)+'</h2><div class="home-actions">'+regionChip()+'</div></div>'+coordCityPills(c)+onCallCard+urgentBanner+unreadBanner+'<div class="action-center-grid"><button class="action-card '+(coverage>=100?'good':'warn')+'" onclick="navTo(\'schedule\')"><div class="ac-label">'+t('action.coverage')+'</div><div class="ac-value">'+coverage+'%</div></button><button class="action-card '+(pending>0?'warn':'good')+'" onclick="navTo(\'approvals\')"><div class="ac-label">'+t('action.pending')+'</div><div class="ac-value">'+pending+'</div></button><button class="action-card '+(needsReplace>0?'danger':'good')+'" onclick="navTo(\'schedule\')"><div class="ac-label">'+t('action.needsReplace')+'</div><div class="ac-value">'+needsReplace+'</div></button><button class="action-card '+(missingReports>0?'warn':'good')+'" onclick="openMissingReportsModal()"><div class="ac-label">'+t('action.missingReports')+'</div><div class="ac-value">'+missingReports+'</div></button></div>'+annSection+'</div>';
 }
 function coordSchedule(c){
   var cityId=state.coordCity;
@@ -2068,13 +2062,14 @@ function renderAdmin(){
 }
 function adminHome(){
   var today=todayInTZ();
+  var firstName=((state.session&&state.session.name)||'').split(' ')[0]||'Admin';
   var drafts=state.schedules.filter(function(s){return s.status==='draft';}).length;
   var pending=state.schedules.filter(function(s){return s.status==='pending_approval';}).length;
   var needsReplace=state.schedules.filter(function(s){return getDeclinesForShift(s).length>0&&s.weekEnd>=today;}).length;
   var missing=state.schedules.filter(function(s){return s.weekEnd<today&&!state.reports[s.id];}).length;
   var uc=unreadNotifCount();
   var unreadBanner=uc>0?'<div class="card stack" style="margin-bottom:12px"><div class="row between"><span>'+icon('bell')+' '+uc+' new notification(s)</span><button class="btn small" onclick="navTo(\'notifications\')">'+t('urgent.review')+'</button></div></div>':'';
-  return '<div class="app"><div class="screen-head"><h2 class="h2">'+t('action.overview')+'</h2><div class="home-actions">'+regionChip()+'<button class="btn secondary small" onclick="logout()">'+t('home.logout')+'</button></div></div>'+unreadBanner+'<div class="action-center-grid"><button class="action-card '+(drafts>0?'warn':'good')+'" onclick="navTo(\'schedule\')"><div class="ac-label">Drafts</div><div class="ac-value">'+drafts+'</div></button><button class="action-card '+(pending>0?'warn':'good')+'" onclick="navTo(\'schedule\')"><div class="ac-label">'+t('action.pending')+'</div><div class="ac-value">'+pending+'</div></button><button class="action-card '+(needsReplace>0?'danger':'good')+'" onclick="navTo(\'schedule\')"><div class="ac-label">'+t('action.needsReplace')+'</div><div class="ac-value">'+needsReplace+'</div></button><button class="action-card '+(missing>0?'warn':'good')+'" onclick="openMissingReportsModal()"><div class="ac-label">'+t('action.missingReports')+'</div><div class="ac-value">'+missing+'</div></button></div><div class="card stack"><button class="btn secondary pill full" onclick="openBroadcastModal()">'+icon('send')+' Broadcast message</button><button class="btn secondary full" onclick="navTo(\'notifications\')">'+icon('bell')+' Notifications'+(uc>0?' ('+uc+' unread)':'')+'</button></div></div>';
+  return '<div class="app"><div class="screen-head"><h2 class="h2">Welcome, '+esc(firstName)+'</h2><div class="home-actions">'+regionChip()+'</div></div>'+unreadBanner+'<div class="action-center-grid"><button class="action-card '+(drafts>0?'warn':'good')+'" onclick="navTo(\'schedule\')"><div class="ac-label">Drafts</div><div class="ac-value">'+drafts+'</div></button><button class="action-card '+(pending>0?'warn':'good')+'" onclick="navTo(\'schedule\')"><div class="ac-label">'+t('action.pending')+'</div><div class="ac-value">'+pending+'</div></button><button class="action-card '+(needsReplace>0?'danger':'good')+'" onclick="navTo(\'schedule\')"><div class="ac-label">'+t('action.needsReplace')+'</div><div class="ac-value">'+needsReplace+'</div></button><button class="action-card '+(missing>0?'warn':'good')+'" onclick="openMissingReportsModal()"><div class="ac-label">'+t('action.missingReports')+'</div><div class="ac-value">'+missing+'</div></button></div><div class="card stack"><button class="btn secondary pill full" onclick="openBroadcastModal()">'+icon('send')+' Broadcast message</button><button class="btn secondary full" onclick="navTo(\'notifications\')">'+icon('bell')+' Notifications'+(uc>0?' ('+uc+' unread)':'')+'</button></div></div>';
 }
 function adminProfile(){
   var langActive=state.lang,themeActive=state.theme,fontActive=state.font;
@@ -2144,11 +2139,12 @@ function renderOwner(){
 function setOwnerVolTab(tab){ state.ownerVolTab=tab; render(); }
 function renderOwnerTab(){
   var today=todayInTZ();
+  var firstName=((state.session&&state.session.name)||'').split(' ')[0]||'Owner';
   var drafts=state.schedules.filter(function(s){return s.status==='draft';}).length;
   var pending=state.schedules.filter(function(s){return s.status==='pending_approval';}).length;
   var needsReplace=state.schedules.filter(function(s){return getDeclinesForShift(s).length>0&&s.weekEnd>=today;}).length;
   var missing=state.schedules.filter(function(s){return s.weekEnd<today&&!state.reports[s.id];}).length;
-  var statsHtml='<div class="action-center-grid"><div class="action-card '+(drafts>0?'warn':'good')+'"><div class="ac-label">Drafts</div><div class="ac-value">'+drafts+'</div></div><div class="action-card '+(pending>0?'warn':'good')+'"><div class="ac-label">'+t('action.pending')+'</div><div class="ac-value">'+pending+'</div></div><div class="action-card '+(needsReplace>0?'danger':'good')+'"><div class="ac-label">'+t('action.needsReplace')+'</div><div class="ac-value">'+needsReplace+'</div></div><div class="action-card '+(missing>0?'warn':'good')+'"><div class="ac-label">'+t('action.missingReports')+'</div><div class="ac-value">'+missing+'</div></div></div>';
+  var statsHtml='<div class="action-center-grid"><button class="action-card '+(drafts>0?'warn':'good')+'" onclick="openOwnerDetail(\'drafts\')"><div class="ac-label">Drafts</div><div class="ac-value">'+drafts+'</div></button><button class="action-card '+(pending>0?'warn':'good')+'" onclick="openOwnerDetail(\'pending\')"><div class="ac-label">'+t('action.pending')+'</div><div class="ac-value">'+pending+'</div></button><button class="action-card '+(needsReplace>0?'danger':'good')+'" onclick="openOwnerDetail(\'needsReplace\')"><div class="ac-label">'+t('action.needsReplace')+'</div><div class="ac-value">'+needsReplace+'</div></button><button class="action-card '+(missing>0?'warn':'good')+'" onclick="openOwnerDetail(\'missing\')"><div class="ac-label">'+t('action.missingReports')+'</div><div class="ac-value">'+missing+'</div></button></div>';
   var broadcastBtn='<div class="card stack"><button class="btn secondary pill full" onclick="openBroadcastModal()">'+icon('send')+' Broadcast message</button></div>';
   var hospExpanded=state.expanded['ownerHospital'];
   var hospSection='<div class="card stack"><div class="row between" style="cursor:pointer" onclick="toggleExpand(\'ownerHospital\')"><strong>Hospital Info</strong>'+(hospExpanded?icon('chevronDown'):icon('chevronRight'))+'</div>';
@@ -2172,7 +2168,7 @@ function renderOwnerTab(){
     auditSection+=rows;
   }
   auditSection+='</div>';
-  return '<div class="app"><div class="home-header"><div><div class="home-greeting">'+t('home.greeting',{name:(state.session.name||'').split(' ')[0]})+'</div><div class="home-city">Owner</div></div><div class="home-actions">'+regionChip()+'</div></div>'+'<div class="stack">'+ownerWeeklyMsgSection()+onCallSummaryHTML()+statsHtml+broadcastBtn+hospSection+auditSection+'</div></div>';
+  return '<div class="app"><div class="screen-head"><h2 class="h2">Welcome, '+esc(firstName)+'</h2><div class="home-actions">'+regionChip()+'</div></div>'+statsHtml+broadcastBtn+hospSection+auditSection+'<button class="btn danger full" style="margin-top:16px" onclick="logout()">'+t('profile.logout')+'</button></div>';
 }
 function renderOwnerVolunteers(){
   var tab=state.ownerVolTab||'volunteers';
@@ -2256,7 +2252,36 @@ function saveCoordCities(cid){
     toast(t('coord.saved'));
   }).catch(function(){ toast(t('error.perm')); });
 }
-function removeCoordRole(cid){ var c=coord(cid); if(!c) return; if(!confirm(t('owner.removeCoordConfirm',{name:c.name}))) return; return db.doc('coordinators/'+cid).delete().then(function(){ db.doc('directory/'+cid).delete().catch(function(){}); logAudit('coord.removed','coordinator',cid,{}); toast(t('owner.roleRemoved')); }).catch(function(){ toast(t('error.perm')); }); }
+function removeCoordRole(cid){
+  var c=coord(cid); if(!c) return;
+  if(!confirm(t('owner.removeCoordConfirm',{name:c.name}))) return;
+  var email=cid+'@pvgrgv.invalid';
+  var secAuth=getSecondaryAuth();
+  return db.doc('coordinator_secrets/'+cid).get().then(function(sec){
+    if(sec.exists && sec.data().tempPassword){
+      var pw=sec.data().tempPassword;
+      return secAuth.signOut().catch(function(){}).then(function(){
+        return secAuth.signInWithEmailAndPassword(email, pw);
+      }).then(function(cred){ return cred.user.delete(); }).then(function(){
+        return secAuth.signOut().catch(function(){});
+      }).catch(function(e){
+        console.warn('auth delete failed (password may have changed):', e.code);
+        secAuth.signOut().catch(function(){});
+        return null;
+      });
+    }
+    return null;
+  }).then(function(){
+    return db.doc('coordinators/'+cid).delete();
+  }).then(function(){
+    return db.doc('coordinator_secrets/'+cid).delete().catch(function(){});
+  }).then(function(){
+    return db.doc('directory/'+cid).delete().catch(function(){});
+  }).then(function(){
+    logAudit('coord.removed','coordinator',cid,{});
+    toast(t('owner.roleRemoved'));
+  }).catch(function(){ toast(t('error.perm')); });
+}
 function openAddCoordModal(){ var prev=document.getElementById('addCoordOverlay'); if(prev) prev.remove(); var overlay=document.createElement('div'); overlay.className='modal-bg'; overlay.id='addCoordOverlay'; overlay.onclick=function(e){if(e.target===overlay)overlay.remove();}; var checks=state.cities.map(function(city){ return '<label style="display:flex;align-items:center;gap:10px;margin:8px 0;color:var(--text-primary);font-weight:600"><input type="checkbox" id="ac_'+esc(city.id)+'" style="width:24px;height:24px;min-height:24px"> '+esc(city.name)+'</label>'; }).join(''); overlay.innerHTML='<div class="modal stack"><h2 class="h2">'+t('owner.addCoord')+'</h2><div><label>'+t('admin.vol.name')+'</label><input id="acName"></div><div><label>'+t('coord.phone')+'</label><input id="acPhone" type="tel"></div><div><label>'+t('coord.email')+'</label><input id="acEmail" type="email"></div><div><label>Temporary password</label><input id="acPass" type="password"></div><div class="muted">'+t('owner.cities')+'</div><div>'+checks+'</div><div><label>Rol</label><select id="acRole"><option value="aux">'+t('owner.aux')+'</option><option value="lead">'+t('owner.lead')+'</option></select></div><div class="row"><button class="btn full" onclick="createCoordinator()">'+t('common.save')+'</button><button class="btn secondary full" onclick="document.getElementById(\'addCoordOverlay\').remove()">'+t('common.cancel')+'</button></div></div>'; document.body.appendChild(overlay); }
 function createCoordinator(){
   var name=$('#acName').value.trim();
@@ -2268,17 +2293,26 @@ function createCoordinator(){
   if(!name) return toast(t('admin.vol.errName'));
   if(!selected.length) return toast(t('owner.cities'));
   var tempPass=($('#acPass').value||'').trim();
-  if(!tempPass||tempPass.length<6) return toast('Temporary password must be at least 5 characters');
+  if(!tempPass||tempPass.length<6) return toast('Temporary password must be at least 6 characters');
   var id=nextCoordinatorId();
   var authEmail=id+'@pvgrgv.invalid';
   var lead={}; if(role==='lead') selected.forEach(function(c){lead[c]=true;});
   var secAuth=getSecondaryAuth();
+  // Try auto-delete stale auth user first (if one exists with old password)
   secAuth.signOut().catch(function(){}).then(function(){
+    return secAuth.signInWithEmailAndPassword(authEmail, tempPass).then(function(cred){
+      return cred.user.delete();
+    }).catch(function(){ return null; });
+  }).then(function(){
+    return secAuth.signOut().catch(function(){});
+  }).then(function(){
     return secAuth.createUserWithEmailAndPassword(authEmail,tempPass);
   }).then(function(){
     return secAuth.signOut().catch(function(){});
   }).then(function(){
     return db.doc('coordinators/'+id).set({id:id,name:name,phone:phone,email:email,cities:selected,lead:lead,active:true});
+  }).then(function(){
+    return db.doc('coordinator_secrets/'+id).set({tempPassword:tempPass}).catch(function(){});
   }).then(function(){
     return db.doc('directory/'+id).set({id:id,name:name,cityId:selected[0],phone:phone,active:true,type:'coordinator'}).catch(function(){});
   }).then(function(){
@@ -2288,7 +2322,7 @@ function createCoordinator(){
   }).catch(function(err){
     secAuth.signOut().catch(function(){});
     if(err&&err.code==='auth/email-already-in-use'){
-      toast('This email is already registered in Firebase Auth. Remove it in Firebase Console \u2192 Authentication \u2192 Users, then try again.');
+      toast('This email is already registered in Firebase Auth. Manually delete it in Firebase Console \u2192 Authentication \u2192 Users, then try again.');
       return;
     }
     console.error(err);
@@ -2298,18 +2332,26 @@ function createCoordinator(){
 function openAddAdminModal(){ var prev=document.getElementById('addAdminOverlay'); if(prev) prev.remove(); var overlay=document.createElement('div'); overlay.className='modal-bg'; overlay.id='addAdminOverlay'; overlay.onclick=function(e){if(e.target===overlay)overlay.remove();}; overlay.innerHTML='<div class="modal stack"><h2 class="h2">'+t('owner.addAdmin')+'</h2><div><label>'+t('admin.vol.name')+'</label><input id="aaName"></div><div><label>'+t('admin.vol.email')+'</label><input id="aaEmail" type="email"></div><div><label>'+t('owner.tempPass')+'</label><input id="aaPass" type="password"></div><div class="row"><button class="btn full" onclick="createAdmin()">'+t('common.save')+'</button><button class="btn secondary full" onclick="document.getElementById(\'addAdminOverlay\').remove()">'+t('common.cancel')+'</button></div></div>'; document.body.appendChild(overlay); }
 function createAdmin(){
   var name=$('#aaName').value.trim();
-  var email=$('#aaEmail').value.trim();
+  var email=$('#aaEmail').value.trim().toLowerCase();
   var pass=$('#aaPass').value;
   if(!name) return toast(t('admin.vol.errName'));
   if(!email||email.indexOf('@')===-1) return toast(t('admin.vol.email'));
   if(!pass||pass.length<6) return toast(t('owner.tempPass'));
   var secAuth=getSecondaryAuth();
   secAuth.signOut().catch(function(){}).then(function(){
+    return secAuth.signInWithEmailAndPassword(email, pass).then(function(cred){
+      return cred.user.delete();
+    }).catch(function(){ return null; });
+  }).then(function(){
+    return secAuth.signOut().catch(function(){});
+  }).then(function(){
     return secAuth.createUserWithEmailAndPassword(email,pass);
   }).then(function(){
     return secAuth.signOut().catch(function(){});
   }).then(function(){
     return db.doc('admins/'+email).set({name:name,email:email,active:true});
+  }).then(function(){
+    return db.doc('admin_secrets/'+email).set({tempPassword:pass}).catch(function(){});
   }).then(function(){
     return db.doc('directory/'+email).set({id:email,name:name,cityId:'',active:true,type:'admin'}).catch(function(){});
   }).then(function(){
@@ -2319,14 +2361,45 @@ function createAdmin(){
   }).catch(function(err){
     secAuth.signOut().catch(function(){});
     if(err&&err.code==='auth/email-already-in-use'){
-      toast('This email is already registered in Firebase Auth. Remove it in Firebase Console \u2192 Authentication \u2192 Users, then try again.');
+      toast('This email is already registered in Firebase Auth. Manually delete it in Firebase Console \u2192 Authentication \u2192 Users, then try again.');
       return;
     }
     console.error(err);
     toast(t('error.generic'));
   });
 }
-function removeAdminRole(email){ if(email===(state.session&&state.session.email)){ toast(t('error.perm')); return; } var a=null; for(var i=0;i<state.admins.length;i++) if((state.admins[i].email||state.admins[i].id)===email){a=state.admins[i];break;} var nm=a?a.name:email; if(!confirm(t('owner.removeAdminConfirm',{name:nm}))) return; return db.doc('admins/'+email).delete().then(function(){ db.doc('directory/'+email).delete().catch(function(){}); logAudit('admin.removed','admin',email,{}); toast(t('owner.roleRemoved')); }).catch(function(){ toast(t('error.perm')); }); }
+function removeAdminRole(email){
+  email=String(email||'').toLowerCase();
+  if(email===(state.session&&state.session.email)){ toast(t('error.perm')); return; }
+  var a=null; for(var i=0;i<state.admins.length;i++) if((state.admins[i].email||state.admins[i].id||'').toLowerCase()===email){a=state.admins[i];break;}
+  var nm=a?a.name:email;
+  if(!confirm(t('owner.removeAdminConfirm',{name:nm}))) return;
+  var secAuth=getSecondaryAuth();
+  return db.doc('admin_secrets/'+email).get().then(function(sec){
+    if(sec.exists && sec.data().tempPassword){
+      var pw=sec.data().tempPassword;
+      return secAuth.signOut().catch(function(){}).then(function(){
+        return secAuth.signInWithEmailAndPassword(email, pw);
+      }).then(function(cred){ return cred.user.delete(); }).then(function(){
+        return secAuth.signOut().catch(function(){});
+      }).catch(function(e){
+        console.warn('auth delete failed (password may have changed):', e.code);
+        secAuth.signOut().catch(function(){});
+        return null;
+      });
+    }
+    return null;
+  }).then(function(){
+    return db.doc('admins/'+email).delete();
+  }).then(function(){
+    return db.doc('admin_secrets/'+email).delete().catch(function(){});
+  }).then(function(){
+    return db.doc('directory/'+email).delete().catch(function(){});
+  }).then(function(){
+    logAudit('admin.removed','admin',email,{});
+    toast(t('owner.roleRemoved'));
+  }).catch(function(){ toast(t('error.perm')); });
+}
 function editHospitalModal(cityId,idx){ var hs=hospitalsFor(cityId); var h=hs[idx]||{name:''}; var prev=document.getElementById('editHospOverlay'); if(prev) prev.remove(); var overlay=document.createElement('div'); overlay.className='modal-bg'; overlay.id='editHospOverlay'; overlay.onclick=function(e){if(e.target===overlay)overlay.remove();}; overlay.innerHTML='<div class="modal stack"><h2 class="h2">'+t('hospital.title')+'</h2><div><label>Name</label><input id="ehName" value="'+esc(h.name||'')+'"></div><div><label>'+t('hospital.address')+'</label><input id="ehAddress" value="'+esc(h.address||'')+'"></div><div><label>'+t('hospital.parking')+'</label><input id="ehParking" value="'+esc(h.parking||'')+'"></div><div><label>'+t('hospital.checkin')+'</label><input id="ehCheckin" value="'+esc(h.checkInDesk||'')+'"></div><div><label>'+t('hospital.phone')+'</label><input id="ehPhone" type="tel" value="'+esc(h.mainPhone||'')+'"></div><div><label>Liaison</label><input id="ehLiaison" value="'+esc(h.liaison||'')+'"></div><div><label>Approval status</label><select id="ehStatus"><option value="pending"'+(h.approvalStatus==='pending'||!h.approvalStatus?' selected':'')+'>Pending</option><option value="contacted"'+(h.approvalStatus==='contacted'?' selected':'')+'>Contacted</option><option value="approved"'+(h.approvalStatus==='approved'?' selected':'')+'>Approved</option><option value="followup"'+(h.approvalStatus==='followup'?' selected':'')+'>Need follow-up</option></select></div><div><label>Approval date</label><input id="ehDate" type="date" value="'+esc(h.approvalDate||'')+'"></div><div><label>Contact person at hospital</label><input id="ehContact" value="'+esc(h.contactPerson||'')+'"></div><div><label>Notes</label><textarea id="ehNotes" rows="2">'+esc(h.notes||'')+'</textarea></div><div><label>Photos (URL)</label><input id="ehPhotos" value="'+esc(h.photos||'')+'"></div><div><label>Directions</label><textarea id="ehDirections" rows="2">'+esc(h.directions||'')+'</textarea></div><div><label>Chaplain treatment</label><select id="ehChaplain"><option value="good"'+(h.chaplainTreatment==='good'||!h.chaplainTreatment?' selected':'')+'>Good</option><option value="attention"'+(h.chaplainTreatment==='attention'?' selected':'')+'>Needs attention</option><option value="escalate"'+(h.chaplainTreatment==='escalate'?' selected':'')+'>Escalate</option></select></div><div><label>Staff treatment</label><select id="ehStaff"><option value="good"'+(h.staffTreatment==='good'||!h.staffTreatment?' selected':'')+'>Good</option><option value="attention"'+(h.staffTreatment==='attention'?' selected':'')+'>Needs attention</option><option value="escalate"'+(h.staffTreatment==='escalate'?' selected':'')+'>Escalate</option></select></div><div class="row"><button class="btn full" onclick="saveHospitalEdit(\''+esc(cityId)+'\','+idx+')">'+t('common.save')+'</button><button class="btn secondary full" onclick="document.getElementById(\'editHospOverlay\').remove()">'+t('common.cancel')+'</button></div></div>'; document.body.appendChild(overlay); }
 function saveHospitalEdit(cityId,idx){ var hs=hospitalsFor(cityId).slice(); hs[idx]={name:$('#ehName').value.trim(),address:$('#ehAddress').value.trim(),parking:$('#ehParking').value.trim(),checkInDesk:$('#ehCheckin').value.trim(),mainPhone:$('#ehPhone').value.trim(),liaison:$('#ehLiaison').value.trim(),approvalStatus:$('#ehStatus').value,approvalDate:$('#ehDate').value,contactPerson:$('#ehContact').value.trim(),notes:$('#ehNotes').value.trim(),photos:$('#ehPhotos').value.trim(),directions:$('#ehDirections').value.trim(),chaplainTreatment:$('#ehChaplain').value,staffTreatment:$('#ehStaff').value}; var newHospitals=Object.assign({},state.hospitals); newHospitals[cityId]=hs; return db.doc('config/main').update({hospitals:newHospitals}).then(function(){ var el=document.getElementById('editHospOverlay'); if(el) el.remove(); logAudit('hospital.edited','config',cityId,{idx:idx}); toast(t('hospital.saved')); }).catch(function(){ toast(t('error.perm')); }); }
 function openCityHospitalsModal(cityId){ var hs=hospitalsFor(cityId); var prev=document.getElementById('cityHospOverlay'); if(prev) prev.remove(); var overlay=document.createElement('div'); overlay.className='modal-bg'; overlay.id='cityHospOverlay'; overlay.onclick=function(e){if(e.target===overlay)overlay.remove();}; var items=hs.map(function(h,idx){ var hasInfo=h.address||h.parking||h.checkInDesk||h.mainPhone; return '<div class="kv"><span>'+esc(h.name)+'</span><span class="muted">'+(hasInfo?'✓':'—')+' <button class="btn secondary small" style="min-height:32px;padding:4px 8px;font-size:.8em" onclick="editHospitalModal(\''+esc(cityId)+'\','+idx+')">'+t('hospital.edit')+'</button></span></div>'; }).join(''); overlay.innerHTML='<div class="modal stack"><h2 class="h2">'+t('hospital.title')+'</h2>'+items+'<button class="btn full secondary" onclick="document.getElementById(\'cityHospOverlay\').remove()">'+t('common.close')+'</button></div>'; document.body.appendChild(overlay); }
@@ -2342,11 +2415,27 @@ function renderOnboarding(){
     overlay.id='obOverlay';
     isNew=true;
   }
+  var modal=overlay.querySelector('.modal');
+  if(!modal){
+    modal=document.createElement('div');
+    modal.className='modal stack';
+    overlay.appendChild(modal);
+  }
   var titles=[t('onboard.step1.title'),t('onboard.step2.title'),t('onboard.step3.title')];
   var texts=[t('onboard.step1.text'),t('onboard.step2.text'),t('onboard.step3.text')];
   var ills=['calendar','users','x'];
-  overlay.innerHTML='<div class="modal stack" style="animation: obSlideIn 0.3s ease"><div class="row between" style="margin-bottom:8px"><span class="muted">'+t('onboard.step',{n:obStep})+'</span><div class="toggle-group"><button class="'+(state.lang==='en'?'active':'')+'" onclick="obSetLang(\'en\')" style="min-height:38px;padding:6px 12px;font-size:.8em">English</button><button class="'+(state.lang==='es'?'active':'')+'" onclick="obSetLang(\'es\')" style="min-height:38px;padding:6px 12px;font-size:.8em">Español</button></div></div><div class="empty-illustration">'+icon(ills[obStep-1],'lg')+'</div><h2 class="h2" style="text-align:center">'+titles[obStep-1]+'</h2><p style="text-align:center;color:var(--text-secondary)">'+texts[obStep-1]+'</p><div class="row" style="margin-top:16px"><button class="btn secondary full" onclick="obSkip()">'+t('onboard.skip')+'</button><button class="btn full" onclick="obNext()">'+(obStep===3?t('onboard.done'):t('onboard.next'))+'</button></div></div>';
-  if(isNew) document.body.appendChild(overlay);
+  var content='<div class="row between" style="margin-bottom:8px"><span class="muted">'+t('onboard.step',{n:obStep})+'</span><div class="toggle-group"><button class="'+(state.lang==='en'?'active':'')+'" onclick="obSetLang(\'en\')" style="min-height:38px;padding:6px 12px;font-size:.8em">English</button><button class="'+(state.lang==='es'?'active':'')+'" onclick="obSetLang(\'es\')" style="min-height:38px;padding:6px 12px;font-size:.8em">Espa\u00f1ol</button></div></div><div class="empty-illustration">'+icon(ills[obStep-1],'lg')+'</div><h2 class="h2" style="text-align:center">'+titles[obStep-1]+'</h2><p style="text-align:center;color:var(--text-secondary)">'+texts[obStep-1]+'</p><div class="row" style="margin-top:16px"><button class="btn secondary full" onclick="obSkip()">'+t('onboard.skip')+'</button><button class="btn full" onclick="obNext()">'+(obStep===3?t('onboard.done'):t('onboard.next'))+'</button></div>';
+  if(isNew){
+    modal.innerHTML=content;
+    modal.style.animation='obSlideIn 0.3s ease';
+    document.body.appendChild(overlay);
+  } else {
+    modal.style.opacity='0';
+    setTimeout(function(){
+      modal.innerHTML=content;
+      modal.style.opacity='1';
+    }, 180);
+  }
 }
 function obSetLang(l){ var el=document.getElementById('obOverlay'); if(el) el.remove(); setLang(l); }
 function obNext(){
@@ -2370,10 +2459,10 @@ function showHowTo(){
   if(role==='volunteer'){
     sections = [
       ['Your next shift', 'Top card on Home shows your next shift. Colored stripe = confirmed. Tap for details.'],
-      ['Confirm or decline', 'Tap "Confirm shift" to confirm. Tap "I can\'t that week" if you can\'t — reversible anytime.'],
-      ['My PVG calendar', 'My PVG tab shows upcoming shifts, full-city calendar, past shifts. Your weeks are highlighted green. Tap any week.'],
-      ['Away dates', 'Profile → Away Dates. Mark ranges you\'ll be out. Any shift overlapping that range is auto-declined and coordinator notified.'],
-      ['Open shifts + reminders', 'Open Shifts shows weeks needing someone — claim them. Enable Push in Profile for reminders + announcements.']
+      ['Confirm or decline', 'Tap "Confirm shift" to confirm. Tap "I can\'t that week" if you can\'t \u2014 reversible anytime.'],
+      ['My PVG calendar', 'My PVG tab shows upcoming shifts, full-city calendar, past shifts. Your weeks highlighted green. Tap any week.'],
+      ['Away dates', 'Profile \u2192 Away Dates. Mark ranges you\'ll be out. Any shift overlapping that range is auto-declined and coordinator notified.'],
+      ['Open shifts + reminders', 'Open Shifts shows weeks needing someone \u2014 claim them. Enable Push in Profile for reminders + announcements.']
     ];
   } else if(role==='coordinator' && isOverseer){
     sections = [
@@ -2387,32 +2476,32 @@ function showHowTo(){
       ['Action Center', 'Coverage %, pending approvals, needs replace, missing reports. Tap a card to jump to that section.'],
       ['Approvals', 'Review schedules presented by Admin. Approve or deny. Handle claim requests from volunteers.'],
       ['Schedule', 'Approve/deny shifts, replace pair, swap one partner, download .ics / CSV / PDF.'],
-      ['On-call + announcements', 'Home → mark yourself on-call this week (volunteers see your contact). Post announcements for your city. They appear on Volunteer Home until you delete them.']
+      ['On-call + announcements', 'Home \u2192 mark yourself on-call this week (volunteers see your contact). Post announcements for your city. They appear on Volunteer Home until you delete them.']
     ];
   } else if(role==='admin'){
     sections = [
-      ['Suggest Pair', 'Auto (Reroll shows 3 valid pairs per city/week) or Manual (pick city → month/week → P1 → P2).'],
+      ['Suggest Pair', 'Auto (Reroll shows 3 valid pairs per city/week) or Manual (pick city \u2192 month/week \u2192 P1 \u2192 P2).'],
       ['Schedule', 'Present drafts to coordinator for approval. Replace pairs on decline. Delete unused schedules.'],
       ['Volunteers', 'Add/edit/delete. View history. Changing a phone auto-updates the Firebase Auth password.'],
       ['Broadcast + reports', 'Broadcast to all / city / role. Submit missing reports on behalf of volunteers.']
     ];
   } else if(role==='owner'){
     sections = [
-      ['Owner tab', 'Action Center stats, Broadcast, Hospital Info editor, Audit Log. Clean duplicate admin docs button at bottom of Admins pill.'],
+      ['Owner tab', 'Action Center stats (tap for detail), Broadcast, Hospital Info editor, Audit Log. Clean duplicate admin docs at bottom of Admins pill.'],
       ['Volunteers tab', '3 pills: Volunteers / Coordinators / Admins. Add, edit, remove role, reactivate, permanently delete.'],
       ['Profile tab', 'Language / Display / Font / Push / Diagnostics (test notification) / Change password / Logout.']
     ];
   } else {
     sections = [
       ['Welcome', 'PVG Scheduler manages patient visitation weeks for the Rio Grande Valley.'],
-      ['Roles', 'Volunteer — sees own shifts. Coordinator — manages a city. Admin — builds schedules. Owner — full control.']
+      ['Roles', 'Volunteer \u2014 sees own shifts. Coordinator \u2014 manages a city. Admin \u2014 builds schedules. Owner \u2014 full control.']
     ];
   }
   var prev=document.getElementById('howtoOverlay'); if(prev) prev.remove();
   var overlay=document.createElement('div');
   overlay.className='modal-bg'; overlay.id='howtoOverlay';
   overlay.onclick=function(e){ if(e.target===overlay) overlay.remove(); };
-  var html='<div class="modal stack"><h2 class="h2">'+t('howto.title')+'</h2><div class="muted">'+(state.lang==='es'?'Guía en inglés.':'Guide in English.')+'</div>';
+  var html='<div class="modal stack"><h2 class="h2">'+t('howto.title')+'</h2><div class="muted">Guide for your role.</div>';
   sections.forEach(function(s){
     html+='<div class="card stack" style="padding:14px 16px"><div style="font-weight:700;font-size:0.95em">'+esc(s[0])+'</div><div class="muted" style="margin-top:4px;font-size:0.88em">'+esc(s[1])+'</div></div>';
   });
@@ -2442,13 +2531,35 @@ function openChangePasswordModal(){
   document.body.appendChild(overlay);
 }
 function doChangeMyPassword(){
-  var cur=($('#cpCur').value||'').trim(); var nw=($('#cpNew').value||'').trim(); var nw2=($('#cpNew2').value||'').trim();
-  if(!nw||nw.length<6) return toast('Password must be at least 5 characters');
+  var cur=($('#cpCur').value||'').trim();
+  var nw=($('#cpNew').value||'').trim();
+  var nw2=($('#cpNew2').value||'').trim();
+  if(!nw||nw.length<6) return toast('Password must be at least 6 characters');
   if(nw!==nw2) return toast('New passwords do not match');
-  var email=state.session.email; if(!email&&state.session.role==='coordinator') email=state.session.coordinatorId+'@pvgrgv.invalid';
+  var email=state.session.email;
+  if(!email&&state.session.role==='coordinator') email=state.session.coordinatorId+'@pvgrgv.invalid';
   if(!email) return toast(t('error.generic'));
   var secAuth=getSecondaryAuth();
-  secAuth.signOut().catch(function(){}).then(function(){return secAuth.signInWithEmailAndPassword(email,cur);}).then(function(cred){return cred.user.updatePassword(nw);}).then(function(){return secAuth.signOut().catch(function(){});}).then(function(){ var el=document.getElementById('changePwOverlay'); if(el) el.remove(); toast('Password changed'); }).catch(function(){ secAuth.signOut().catch(function(){}); toast('Current password incorrect'); });
+  secAuth.signOut().catch(function(){}).then(function(){
+    return secAuth.signInWithEmailAndPassword(email,cur);
+  }).then(function(cred){
+    return cred.user.updatePassword(nw);
+  }).then(function(){
+    return secAuth.signOut().catch(function(){});
+  }).then(function(){
+    // Sync secret with new password
+    if(state.session.role==='coordinator'){
+      return db.doc('coordinator_secrets/'+state.session.coordinatorId).set({tempPassword:nw},{merge:true}).catch(function(){});
+    } else if(state.session.role==='admin'){
+      return db.doc('admin_secrets/'+state.session.email.toLowerCase()).set({tempPassword:nw},{merge:true}).catch(function(){});
+    }
+  }).then(function(){
+    var el=document.getElementById('changePwOverlay'); if(el) el.remove();
+    toast('Password changed');
+  }).catch(function(){
+    secAuth.signOut().catch(function(){});
+    toast('Current password incorrect');
+  });
 }
 function resetCoordPw(cid, name){
   var prev=document.getElementById('resetCoordPwOverlay'); if(prev) prev.remove();
@@ -3029,6 +3140,33 @@ function clearWeeklyMessage(){
       toast(state.lang==='es'?'Mensaje limpiado':'Message cleared');
     })
     .catch(function(){ toast(state.lang==='es'?'No se pudo limpiar. Revisa reglas.':'Could not clear. Check rules.'); });
+}
+function openOwnerDetail(type){
+  var today=todayInTZ();
+  var items=[]; var title='';
+  if(type==='drafts'){
+    title='Draft schedules';
+    items=state.schedules.filter(function(s){return s.status==='draft';});
+  } else if(type==='pending'){
+    title='Pending approvals';
+    items=state.schedules.filter(function(s){return s.status==='pending_approval';});
+  } else if(type==='needsReplace'){
+    title='Needs replacement';
+    items=state.schedules.filter(function(s){return getDeclinesForShift(s).length>0&&s.weekEnd>=today;});
+  } else if(type==='missing'){
+    title='Missing reports';
+    items=state.schedules.filter(function(s){return s.weekEnd<today&&!state.reports[s.id];});
+  }
+  var prev=document.getElementById('ownerDetailOverlay'); if(prev) prev.remove();
+  var overlay=document.createElement('div'); overlay.className='modal-bg'; overlay.id='ownerDetailOverlay';
+  overlay.onclick=function(e){ if(e.target===overlay) overlay.remove(); };
+  var rows=items.length?items.map(function(s){
+    var pids=safePairIds(s);
+    var names=pids.map(function(id){var v=vol(id);return v?v.name:t('vol.notAvailable');}).join(' + ')||'\u2014';
+    return '<div class="kv"><span><strong>'+esc(s.weekLabel||s.weekStart||'')+'</strong><br><span class="muted">'+esc(names)+' \u00b7 '+esc(cityObj(s.cityId).name)+'</span></span></div>';
+  }).join(''):'<div class="muted">Nothing here</div>';
+  overlay.innerHTML='<div class="modal stack"><h2 class="h2">'+esc(title)+'</h2>'+rows+'<button class="btn full secondary" onclick="document.getElementById(\'ownerDetailOverlay\').remove()">'+t('common.close')+'</button></div>';
+  document.body.appendChild(overlay);
 }
 /* ============ GLOBAL ============ */
 document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ document.querySelectorAll('.modal-bg').forEach(function(m){m.remove();}); } });
