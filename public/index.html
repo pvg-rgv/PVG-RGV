@@ -197,6 +197,11 @@ label{display:block;font-size:.88em;color:var(--text-secondary);margin-bottom:6p
 .staff-badge{font-size:0.75em;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--surface-highlight);color:var(--text-secondary);flex-shrink:0;}
 .btn.staff-card.active .staff-badge{background:var(--primary);color:var(--primary-text);}
 .action-center-grid{display:flex !important;flex-direction:column;gap:10px;margin-bottom:12px;}
+.owner-tab .action-center-grid{gap:16px;margin-bottom:20px;}
+.owner-tab .action-card{padding:18px 22px;min-height:56px;}
+.owner-tab .card.stack{padding:18px 20px;margin-bottom:14px;}
+.owner-tab .screen-head{margin-bottom:18px;}
+
 .action-card{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-radius:999px;background:var(--surface-elevated);border:1.5px solid var(--border-medium);color:var(--text-primary);font-family:inherit;font-size:var(--font-base);font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.25);min-height:56px;text-align:left;width:100%;flex:none;}
 .action-card:hover{opacity:0.92;}
 .action-card:active{transform:scale(0.98);}
@@ -433,7 +438,7 @@ var I18N = {
     'role.coord':'Coordinator','role.admin':'Admin','role.owner':'Owner',
     'nav.home':'Home','nav.myPvg':'My PVG','nav.notifications':'Notifications','nav.profile':'Profile',
     'nav.schedule':'Schedule','nav.approvals':'Approvals','nav.reports':'Reports','nav.volunteers':'Volunteers','nav.suggest':'Suggest Pair','nav.owner':'Owner',
-    'home.greeting':'Hello, {name}','home.hero.label':'Next shift','home.hero.tapHint':'Tap to view all your shifts',
+    'home.greeting':'Hello, {name}','action.welcome':'Welcome, {name}','action.welcome':'Welcome, {name}','home.hero.label':'Next shift','home.hero.tapHint':'Tap to view all your shifts',
     'home.empty.title':'No upcoming shifts yet','home.empty.sub':'Admin will build the schedule soon.','home.empty.cta':'View past shifts',
     'home.menu2':'All Shifts in My PVG','home.menu2.sub':'View full schedule for {city}',
     'home.menu3':'Open Shifts to Claim','home.menu3.sub':'Volunteer for open weeks in {city}',
@@ -444,7 +449,8 @@ var I18N = {
     'shift.confirmed':'Confirmed','shift.pending':'Pending','shift.declined':'Declined','shift.draft':'Draft','shift.awaiting':'Awaiting approval',
     'shift.you':'You','shift.partner':'Partner','shift.week':'Week of','shift.more':'More info','shift.less':'Less info',
     'shift.language':'Language','shift.status':'Status','shift.cant':"I can't that week",'shift.switch.confirm':'Switch to Confirmed',
-    'shift.addCal':'Add to calendar (.ics)','shift.submitReport':'Submit end-of-week report','shift.reportSubmitted':'Report submitted',
+    'shift.addCal':'Add to calendar (.ics)','shift.submitReport':'Submit end-of-week report',
+    'shift.editReport':'Edit report','shift.reportSubmitted':'Report submitted',
     'shift.needsReplacement':'Needs replacement','shift.declinedBy':'Declined by','shift.waiting':'Awaiting confirmation',
     'shift.youConfirmed':'You confirmed','shift.youDeclined':'You declined',
     'confirm.shift':'Confirm shift','confirm.thanks':'Shift confirmed','confirm.reverse':'I accept / Confirm shift',
@@ -453,7 +459,7 @@ var I18N = {
     'status.full_time':'Full-time','status.part_time':'Part-time','status.retired':'Retired',
     'notif.title':'Notifications','notif.empty':"You're all caught up",'notif.empty.sub':'No new notifications.',
     'notif.markAll':'Mark all read','notif.dismiss':'Dismiss','notif.clearAll':'Dismiss all','notif.unread':'{n} unread',
-    'notif.testTitle':'Test piloting PVG Scheduler','notif.testBody':'We are test piloting this app/program. Please have patience with us. This is a test notification.',
+    'notif.testTitle':'Test notification','notif.testBody':'This is a test notification from PVG Scheduler.',
     'notif.testSent':'Test notification sent',
     'profile.title':'Profile & Settings','profile.settings':'App Settings',
     'profile.language':'Language','profile.display':'Display Mode','profile.textsize':'Text Size',
@@ -489,7 +495,7 @@ var I18N = {
     'owner.hospital':'Hospital Info','owner.hospital.sub':'Addresses, parking, check-in for each hospital',
     'owner.admins':'Admins','owner.admins.sub':'Owner can add or remove admins',
     'owner.addCoord':'+ Add Coordinator','owner.addAdmin':'+ Add Admin','owner.removeRole':'Remove role',
-    'owner.removeCoordConfirm':"Remove {name}'s coordinator role? Their account stays but they lose coordinator access.",
+    'owner.removeCoordConfirm':"Remove {name}'s coordinator role? This permanently deletes their coordinator record AND their login. They cannot log in as coordinator afterward.",
     'owner.removeAdminConfirm':"Remove {name}'s admin role? Their account stays but they lose admin access.",
     'owner.roleRemoved':'Role removed','owner.roleSaved':'Saved','owner.tempPass':'Temporary password','owner.cities':'Cities (pick at least one)',
     'report.title':'End-of-Week Report','report.sub':'How did this week go?','report.opt.nopub':'No publishers all week','report.opt.case':'Case attended',
@@ -553,7 +559,7 @@ var I18N = {
     'role.coord':'Coordinador','role.admin':'Admin','role.owner':'Propietario',
     'nav.home':'Inicio','nav.myPvg':'Mi PVG','nav.notifications':'Notificaciones','nav.profile':'Perfil',
     'nav.schedule':'Horario','nav.approvals':'Aprobaciones','nav.reports':'Reportes','nav.volunteers':'Voluntarios','nav.suggest':'Sugerir Pareja','nav.owner':'Propietario',
-    'home.greeting':'Hola, {name}','home.hero.label':'Próximo turno','home.hero.tapHint':'Toca para ver todos tus turnos',
+    'home.greeting':'Hola, {name}','action.welcome':'Bienvenido, {name}','action.welcome':'Bienvenido, {name}','home.hero.label':'Próximo turno','home.hero.tapHint':'Toca para ver todos tus turnos',
     'home.empty.title':'Aún no hay turnos próximos','home.empty.sub':'El Admin pronto construirá el horario.','home.empty.cta':'Ver turnos anteriores',
     'home.menu2':'Todos los Turnos en Mi PVG','home.menu2.sub':'Ver el horario completo de {city}',
     'home.menu3':'Turnos Disponibles','home.menu3.sub':'Ofrecerse para semanas disponibles en {city}',
@@ -564,7 +570,8 @@ var I18N = {
     'shift.confirmed':'Confirmado','shift.pending':'Pendiente','shift.declined':'Rechazado','shift.draft':'Borrador','shift.awaiting':'Esperando aprobación',
     'shift.you':'Tú','shift.partner':'Compañero','shift.week':'Semana del','shift.more':'Más información','shift.less':'Menos información',
     'shift.language':'Idioma','shift.status':'Estado','shift.cant':'No puedo esa semana','shift.switch.confirm':'Cambiar a Confirmado',
-    'shift.addCal':'Agregar al calendario (.ics)','shift.submitReport':'Enviar reporte de fin de semana','shift.reportSubmitted':'Reporte enviado',
+    'shift.addCal':'Agregar al calendario (.ics)','shift.submitReport':'Enviar reporte de fin de semana',
+    'shift.editReport':'Editar reporte','shift.reportSubmitted':'Reporte enviado',
     'shift.needsReplacement':'Reemplazo pendiente','shift.declinedBy':'Rechazado por','shift.waiting':'Esperando confirmación',
     'shift.youConfirmed':'Confirmaste','shift.youDeclined':'Rechazaste',
     'confirm.shift':'Confirmar turno','confirm.thanks':'Turno confirmado','confirm.reverse':'Acepto / Confirmar turno',
@@ -573,7 +580,7 @@ var I18N = {
     'status.full_time':'Tiempo completo','status.part_time':'Media jornada','status.retired':'Jubilado',
     'notif.title':'Notificaciones','notif.empty':'Estás al día','notif.empty.sub':'No hay notificaciones nuevas.',
     'notif.markAll':'Marcar todas leídas','notif.dismiss':'Descartar','notif.clearAll':'Descartar todas','notif.unread':'{n} sin leer',
-    'notif.testTitle':'Probando PVG Scheduler','notif.testBody':'Estamos probando esta aplicación/programa. Por favor tenga paciencia con nosotros. Esta es una notificación de prueba.',
+    'notif.testTitle':'Notificación de prueba','notif.testBody':'Esta es una notificación de prueba de PVG Horario.',
     'notif.testSent':'Notificación de prueba enviada',
     'profile.title':'Perfil y Configuración','profile.settings':'Configuración de la App',
     'profile.language':'Idioma','profile.display':'Modo de Pantalla','profile.textsize':'Tamaño de Texto',
@@ -609,7 +616,7 @@ var I18N = {
     'owner.hospital':'Información de Hospitales','owner.hospital.sub':'Direcciones, estacionamiento, recepción',
     'owner.admins':'Admins','owner.admins.sub':'El Propietario puede agregar o quitar admins',
     'owner.addCoord':'+ Agregar Coordinador','owner.addAdmin':'+ Agregar Admin','owner.removeRole':'Quitar rol',
-    'owner.removeCoordConfirm':'¿Quitar el rol de coordinador de {name}? La cuenta se queda pero pierde acceso de coordinador.',
+    'owner.removeCoordConfirm':'¿Quitar el rol de coordinador de {name}? Esto elimina permanentemente su registro Y su inicio de sesión. No podrá entrar como coordinador después.',
     'owner.removeAdminConfirm':'¿Quitar el rol de admin de {name}? La cuenta se queda pero pierde acceso de admin.',
     'owner.roleRemoved':'Rol quitado','owner.roleSaved':'Guardado','owner.tempPass':'Contraseña temporal','owner.cities':'Ciudades (elige al menos una)',
     'report.title':'Reporte de Fin de Semana','report.sub':'¿Cómo estuvo esta semana?','report.opt.nopub':'No hubo publicadores toda la semana','report.opt.case':'Caso atendido',
@@ -727,6 +734,7 @@ function isAwayThisWeek(v,ws){
 function suggestPairs(volunteers,cityId,ws,reroll,topN){ reroll=reroll||0; topN=topN||3; var pool=volunteers.filter(function(v){ return v.active&&v.cityId===cityId&&!v.isCoordinator&&!isAwayThisWeek(v,ws); }); var pairs=[]; for(var i=0;i<pool.length;i++) for(var j=i+1;j<pool.length;j++) if(canPair(pool[i],pool[j]).ok) pairs.push([pool[i],pool[j]]); var rng=mulberry32(hash(cityId+'-'+ws+'-'+reroll)); shuffleArr(pairs,rng); return pairs.slice(0,topN); }
 
 /* ============ SCHEDULE HELPERS ============ */
+function reportCount(r){ if(!r) return 0; return (typeof r.count==='number')?r.count:(typeof r.caseCount==='number'?r.caseCount:0); }
 function safePairIds(s){ return (s&&Array.isArray(s.pairIds))?s.pairIds:[]; }
 function getDeclinesForShift(shift){ var list=[]; if(!shift) return list; safePairIds(shift).forEach(function(pid){ if(state.declines[shift.id+'_'+pid]) list.push(pid); }); return list; }
 function effectiveShiftStatus(shift){ if(!shift) return 'pending'; if(shift.status==='denied') return 'declined'; if(getDeclinesForShift(shift).length>0) return 'declined'; if(shift.status==='approved') return 'confirmed'; return 'pending'; }
@@ -1003,22 +1011,16 @@ function enablePushNotifications(){
   if(!VAPID_PUBLIC_KEY || VAPID_PUBLIC_KEY==='YOUR_VAPID_PUBLIC_KEY_HERE') return toast(t('push.vapidMissing'));
   Notification.requestPermission().then(function(perm){ if(perm==='granted'){ var reg=window.__pvgSwReg; if(reg) getAndSaveFcmToken(reg); else navigator.serviceWorker.register('/firebase-messaging-sw.js',{updateViaCache:'none'}).then(function(r){ window.__pvgSwReg=r; try{r.update();}catch(e){} getAndSaveFcmToken(r); }); } });
 }
-function sendTestLocalNotification(){ if(!('Notification' in window)) return toast(t('push.unsupported')); if(Notification.permission!=='granted') return enablePushNotifications(); new Notification('PVG Scheduler',{body:state.lang==='es'?'Notificación de prueba funcionando ✓':'Test notification working ✓',icon:'/icon-192.png'}); toast(t('push.testSent')); }
+
 function sendTestNotification(){
-  var ids=[], seen={}; function add(id){ if(!id||seen[id]) return; seen[id]=1; ids.push(id); }
-  state.vols.forEach(function(v){ if(v && v.active!==false) add(v.id); });
-  state.coords.forEach(function(c){ if(c && c.id) add(c.id); });
-  getAdminEmails().forEach(add);
-  var cur=currentNotifUserId(); if(cur) add(cur);
+  if(!state.session || state.session.role!=='owner') return;
+  var uid=currentNotifUserId()|| (state.session&&state.session.email) || 'test';
   var titleEn=I18N.en['notif.testTitle'], titleEs=I18N.es['notif.testTitle'];
   var bodyEn=I18N.en['notif.testBody'], bodyEs=I18N.es['notif.testBody'];
-  var batch=db.batch(), count=0, nowIso=new Date().toISOString();
-  ids.forEach(function(uid){
-    var docId='test_'+Date.now()+'_'+(count)+'_'+Math.random().toString(36).slice(2,8)+'_'+String(uid).replace(/[^a-zA-Z0-9]/g,'_');
-    batch.set(db.doc('notifications/'+docId), {userId:uid,type:'test',titleEn:titleEn,titleEs:titleEs,bodyEn:bodyEn,bodyEs:bodyEs,read:false,dismissed:false,createdAt:nowIso,expiresAt:addDays(todayInTZ(),7)});
-    count++;
-  });
-  batch.commit().then(function(){ toast('Sent test to '+count+' users'); }).catch(function(){ toast(t('error.generic')); });
+  var docId='test_'+Date.now()+'_'+String(uid).replace(/[^a-zA-Z0-9]/g,'_');
+  db.doc('notifications/'+docId).set({userId:uid,type:'test',titleEn:titleEn,titleEs:titleEs,bodyEn:bodyEn,bodyEs:bodyEs,read:false,dismissed:false,createdAt:new Date().toISOString(),expiresAt:addDays(todayInTZ(),7)}).then(function(){
+    toast(t('notif.testSent'));
+  }).catch(function(){ toast(t('error.generic')); });
 }
 function setEmailLang(l){ var docPath=getPushDocPath(); if(!docPath) return; db.doc(docPath).update({emailLang:l}).then(function(){ toast(t('common.save')); }).catch(function(){}); }
 function pushCardHTML(entity){
@@ -1031,10 +1033,15 @@ function pushCardHTML(entity){
   else if(vapidMissing) statusHtml='<div class="push-status warn">'+t('push.vapidMissing')+'</div>';
   else if(perm==='granted') statusHtml='<div class="push-status ok">'+icon('checkCircle')+' '+t('push.enabled')+'</div>';
   else statusHtml='<div class="push-status no">'+t('push.enable')+'</div>';
+  var buttons='';
+  if(perm!=='granted' && !vapidMissing && !(isIOS() && !isPwaInstalled())){
+    buttons+='<button class="btn secondary small" onclick="enablePushNotifications()">'+icon('bell')+' '+t('push.enable')+'</button>';
+  }
+  if(isIOS() && !isPwaInstalled()){
+    buttons+='<button class="btn secondary small" onclick="showIOSTutorial()">'+t('profile.ios')+'</button>';
+  }
   return '<div class="push-card stack"><h3 class="h3">'+icon('bell')+' '+t('push.title')+'</h3>'+statusHtml+
-    '<div class="row wrap"><button class="btn secondary small" onclick="enablePushNotifications()">'+icon('bell')+' '+t('push.enable')+'</button>'+
-    (perm==='granted'?'<button class="btn secondary small" onclick="sendTestLocalNotification()">'+t('push.test')+'</button>':'')+
-    (isIOS()?'<button class="btn secondary small" onclick="showIOSTutorial()">'+t('profile.ios')+'</button>':'')+'</div></div>';
+    (buttons?'<div class="row wrap">'+buttons+'</div>':'')+'</div>';
 }
 
 /* ============ BROADCAST ============ */
@@ -1070,53 +1077,9 @@ function sendBroadcast(){
 }
 
 
-function saveWeeklyMessage(inputId){
-  var el=document.getElementById(inputId); if(!el) return;
-  var text=(el.value||'').trim();
-  if(!text) return toast('Enter a message');
-  return db.doc('config/main').set({weeklyMessage:{text:text, updatedAt:new Date().toISOString(), updatedBy:currentActorName()}}, {merge:true}).then(function(){ toast('Saved'); }).catch(function(){ toast(t('error.generic')); });
-}
-function sendWeeklyMessagePush(){
-  var wm=state.weeklyMessage;
-  if(!wm||!wm.text) return toast(state.lang==='es'?'Primero guarda un mensaje':'Save a message first');
-  var volIds=state.vols.filter(function(v){return v.active!==false;}).map(function(v){return v.id;});
-  var coordIds=state.coords.map(function(c){return c.id;});
-  var adminIds=state.admins.map(function(a){return String(a.email||a.id||'').toLowerCase();}).filter(Boolean);
-  var allIds=volIds.concat(coordIds).concat(adminIds);
-  var seen={}, ids=[];
-  allIds.forEach(function(id){ var k=String(id||'').toLowerCase(); if(!k||seen[k]) return; seen[k]=1; ids.push(id); });
-  if(!ids.length) return toast(state.lang==='es'?'No hay destinatarios':'No recipients');
-  console.log('[weekly push] vol:',volIds.length,'coord:',coordIds.length,'admin:',adminIds.length,'total:',ids.length);
-  var nowIso=new Date().toISOString();
-  var batch=db.batch();
-  var titleEn="This week's message"; var titleEs='Mensaje de la semana';
-  var bodyEn=wm.text; var bodyEs=wm.text;
-  ids.forEach(function(uid, i){
-    var docId='wm_'+Date.now()+'_'+i+'_'+String(uid).replace(/[^a-zA-Z0-9]/g,'_');
-    batch.set(db.doc('notifications/'+docId), {
-      userId:uid, type:'weekly_message',
-      titleEn:titleEn, titleEs:titleEs, bodyEn:bodyEn, bodyEs:bodyEs,
-      read:false, dismissed:false,
-      createdAt:nowIso, expiresAt:addDays(todayInTZ(), 8)
-    });
-  });
-  batch.commit().then(function(){
-    try{ db.doc('config/main').set({weeklyMessage:{lastSentAt:nowIso, lastSentCount:ids.length}}, {merge:true}).catch(function(){}); }catch(e){}
-    if(state.weeklyMessage){ state.weeklyMessage.lastSentAt=nowIso; state.weeklyMessage.lastSentCount=ids.length; }
-    toast(state.lang==='es'?'Enviado a '+ids.length+' destinatarios \u2713':'Sent to '+ids.length+' recipients \u2713');
-    setTimeout(function(){ try{ render(); }catch(e){} }, 500);
-  }).catch(function(){ toast(state.lang==='es'?'No se pudo enviar. Revisa reglas.':'Could not send. Check rules.'); });
-}
-function toggleOnCallWeek(cid, ws){
-  var c=coord(cid); if(!c) return;
-  var arr=(c.onCallWeeks||[]).slice();
-  var idx=arr.indexOf(ws);
-  if(idx===-1) arr.push(ws); else arr.splice(idx,1);
-  return db.doc('coordinators/'+cid).update({onCallWeeks:arr}).then(function(){
-    toast(idx===-1 ? 'You are now on-call this week' : 'On-call removed');
-    logAudit(idx===-1?'coord.oncall.added':'coord.oncall.removed','coordinator',cid,{weekStart:ws});
-  }).catch(function(){ toast(t('error.generic')); });
-}
+
+
+
 function findOnCallCoordForCity(cityId){
   var ws=isoWeekStart(todayInTZ());
   for(var i=0;i<state.coords.length;i++){
@@ -1126,24 +1089,7 @@ function findOnCallCoordForCity(cityId){
   }
   return null;
 }
-function openAddAnnouncementModal(){
-  var prev=document.getElementById('addAnnounceModal'); if(prev) prev.remove();
-  var overlay=document.createElement('div'); overlay.className='modal-bg'; overlay.id='addAnnounceModal';
-  overlay.onclick=function(e){ if(e.target===overlay) overlay.remove(); };
-  var allowedCities;
-  if(state.session && state.session.role==='coordinator'){
-    var c=coord(state.session.coordinatorId);
-    allowedCities=(c && c.cities) || [];
-  } else {
-    allowedCities=state.cities.map(function(x){ return x.id; });
-  }
-  if(!allowedCities.length) return toast('No cities assigned');
-  var cityOpts=state.cities.filter(function(cc){ return allowedCities.indexOf(cc.id)!==-1; }).map(function(cc){
-    return '<option value="'+esc(cc.id)+'">'+esc(cc.name)+'</option>';
-  }).join('');
-  overlay.innerHTML='<div class="modal stack"><h2 class="h2">New announcement</h2><div><label>City</label><select id="annCity">'+cityOpts+'</select></div><div><label>Message</label><textarea id="annText" rows="3" placeholder="e.g. Meeting this Thursday at 7pm"></textarea></div><div class="row"><button class="btn full" onclick="createAnnouncement()">Post</button><button class="btn secondary full" onclick="document.getElementById(\'addAnnounceModal\').remove()">Cancel</button></div></div>';
-  document.body.appendChild(overlay);
-}
+
 function createAnnouncement(){
   var cityEl=document.getElementById('annCity'); var textEl=document.getElementById('annText');
   if(!cityEl || !textEl) return;
@@ -1157,31 +1103,10 @@ function createAnnouncement(){
     active:true
   }).then(function(){ var el=document.getElementById('addAnnounceModal'); if(el) el.remove(); toast('Announcement posted'); }).catch(function(){ toast(t('error.generic')); });
 }
-function deleteAnnouncement(id){
-  if(!confirm('Delete this announcement?')) return;
-  return db.doc('announcements/'+id).delete().then(function(){ toast('Deleted'); }).catch(function(){ toast(t('error.generic')); });
-}
-function weeklyMessageCardForVolunteer(){
-  var wm=state.weeklyMessage;
-  if(!isWeeklyMessageCurrent(wm)) return '';
-  var label=(state.lang==='es'?'Mensaje de la semana':"This week's message");
-  var author=resolveActorName(wm.updatedBy);
-  return '<div class="card weekly-msg-card" style="margin-bottom:12px"><div class="eyebrow">'+label+'</div><div style="margin-top:8px;font-size:1.02em;line-height:1.5;white-space:pre-wrap">'+esc(wm.text)+'</div>'+(author?'<div class="muted" style="margin-top:6px;font-size:0.8em">\u2014 '+esc(author)+'</div>':'')+'</div>';
-}
-function onCallBannerForVolunteer(cityId){
-  var c=findOnCallCoordForCity(cityId);
-  if(!c) return '';
-  var label=(state.lang==='es'?'De turno esta semana':'On-call this week');
-  return '<div class="card oncall-card" style="margin-bottom:12px"><div class="row between" style="gap:10px"><div style="flex:1;min-width:0;cursor:pointer" onclick="showContactCoord()"><div class="eyebrow">'+label+'</div><div style="font-weight:700;font-size:1.02em">'+esc(c.name)+'</div>'+(c.phone?'<div class="muted" style="font-size:0.82em">'+esc(c.phone)+'</div>':'')+'</div>'+(c.phone?callActionsHTML(c):'')+'</div></div>';
-}
-function announcementsCardForVolunteer(cityId){
-  var list=state.announcements.filter(function(a){ return a.cityId===cityId && a.active!==false; }).slice(0, 5);
-  if(!list.length) return '';
-  var label=(state.lang==='es'?'Anuncios':'Announcements');
-  return '<div class="card stack" style="margin-top:12px"><div class="eyebrow">'+label+'</div>'+list.map(function(a){
-    return '<div class="announce-item"><div style="line-height:1.4">'+esc(a.text)+'</div><div class="muted" style="font-size:0.78em;margin-top:4px">\u2014 '+esc(a.postedBy||'')+'</div></div>';
-  }).join('')+'</div>';
-}
+
+
+
+
 function coordOnCallButton(c){
   if(!c) return '';
   var ws=isoWeekStart(todayInTZ());
@@ -1250,10 +1175,7 @@ function onCallSummaryHTML(filterCities){
   if(!rows) return '';
   return '<div class="card stack" style="margin-top:12px;margin-bottom:12px"><div class="eyebrow">'+(state.lang==='es'?'De turno esta semana':'On-call this week')+'</div>'+rows+'</div>';
 }
-function clearWeeklyMessage(){
-  if(!confirm('Clear the weekly message?')) return;
-  return db.doc('config/main').set({weeklyMessage:{text:'', updatedAt:new Date().toISOString(), updatedBy:currentActorName()}}, {merge:true}).then(function(){ toast('Cleared'); }).catch(function(){ toast(t('error.generic')); });
-}
+
 
 function denySchedulePrompt(id){
   var prev=document.getElementById('denyOverlay'); if(prev) prev.remove();
@@ -1494,7 +1416,7 @@ function openSubmitOnBehalfModal(shiftId){
   state.sobOpt=null;
 }
 function sobSelectOpt(opt){ state.sobOpt=opt; var np=document.getElementById('sobOptNopub'); var cs=document.getElementById('sobOptCase'); var cw=document.getElementById('sobCaseWrap'); if(np) np.classList.toggle('active',opt==='nopub'); if(cs) cs.classList.toggle('active',opt==='case'); if(cw) cw.style.display=opt==='case'?'':'none'; }
-function sobSubmitReport(shiftId){ if(!state.sobOpt) return toast('Pick an option'); var shift=null; for(var i=0;i<state.schedules.length;i++){ if(state.schedules[i].id===shiftId){ shift=state.schedules[i]; break; } } if(!shift) return; var doc={ shiftId:shiftId, cityId:shift.cityId, weekStart:shift.weekStart, weekEnd:shift.weekEnd, weekLabel:shift.weekLabel, option:state.sobOpt, caseCount:state.sobOpt==='case'?Number(($('#sobCaseCount')||{}).value||0):0, submittedBy:state.session?(state.session.name||state.session.email||'coord'):'coord', submittedByRole:state.session?state.session.role:'', onBehalf:true, submittedAt:new Date().toISOString() }; db.doc('reports/'+shiftId).set(doc).then(function(){ toast(t('report.thanks')); var so=document.getElementById('submitOnBehalfOverlay'); if(so) so.remove(); }).catch(function(){ toast(t('error.generic')); }); }
+function sobSubmitReport(shiftId){ if(!state.sobOpt) return toast('Pick an option'); var shift=null; for(var i=0;i<state.schedules.length;i++){ if(state.schedules[i].id===shiftId){ shift=state.schedules[i]; break; } } if(!shift) return; var doc={ shiftId:shiftId, cityId:shift.cityId, weekStart:shift.weekStart, weekEnd:shift.weekEnd, weekLabel:shift.weekLabel, option:state.sobOpt, count:state.sobOpt==='case'?Number(($('#sobCaseCount')||{}).value||0):0, submittedBy:state.session?(state.session.name||state.session.email||'coord'):'coord', submittedByRole:state.session?state.session.role:'', onBehalf:true, submittedAt:new Date().toISOString() }; db.doc('reports/'+shiftId).set(doc).then(function(){ toast(t('report.thanks')); var so=document.getElementById('submitOnBehalfOverlay'); if(so) so.remove(); }).catch(function(){ toast(t('error.generic')); }); }
 function missingReportsSectionHTML(){
   var today=todayInTZ();
   var missing=state.schedules.filter(function(s){ return s.weekEnd<today&&!state.reports[s.id]; });
@@ -1829,7 +1751,7 @@ function requestWeek(cityId,weekStart,volId){
   }
   var weekEnd=addDays(weekStart,6);
   var sid=cityId+'_'+weekStart;
-  var wl=''; var wk=makeWeeks(12);
+  var wl=''; var wk=makeWeeks(52);
   for(var k=0;k<wk.length;k++){ if(wk[k].start===weekStart) wl=wk[k].label; }
   if(!wl) wl=t('shift.week')+' '+fmtRange(weekStart,weekEnd);
   var claims={}; claims[volId]=new Date().toISOString();
@@ -1852,6 +1774,10 @@ function openWeekModal(shiftId){
   var actions='';
   if(state.session&&state.session.role==='volunteer'&&state.session.volunteerId&&pids.indexOf(state.session.volunteerId)!==-1){
     var today=todayInTZ();
+    if(shift.weekEnd && shift.weekEnd < today){
+      var rep=state.reports[shift.id];
+      actions+='<button class="btn full secondary" onclick="openReport(\''+esc(shift.id)+'\');document.getElementById(\'weekOverlay\').remove()">'+icon('clipboard')+' '+(rep?t('shift.editReport'):t('shift.submitReport'))+'</button>';
+    }
     if(shift.weekEnd>=today){
       var vid=state.session.volunteerId;
       var confirmed=isVolConfirmed(shift,vid);
@@ -1866,7 +1792,7 @@ function openWeekModal(shiftId){
   document.body.appendChild(overlay);
 }
 function miniProfileHTML(p,isYou){ if(!p) return '<div class="mini-profile"><div class="muted">—</div></div>'; var badges=''; if(isYou) badges+=' <span class="pill info">'+t('shift.you')+'</span>'; if(p.isAdmin) badges+=' <span class="pill info">'+t('role.admin')+'</span>'; if(p.isOwner) badges+=' <span class="pill unconfirmed">'+t('role.owner')+'</span>'; var phoneRow=''; if(p.phone) phoneRow='<div class="mini-fact">'+icon('phone')+'<strong>'+esc(p.phone)+'</strong>'+(!isYou?callActionsHTML(p):'')+'</div>'; return '<div class="mini-profile"><div class="mini-profile-head">'+avatarHTML(p)+'<div><div class="mini-profile-name">'+esc(p.name)+badges+'</div><div class="mini-profile-sub">'+esc(p.cityId?cityObj(p.cityId).name:'')+'</div></div></div>'+phoneRow+'<div class="mini-facts"><div class="mini-fact">'+icon('globe')+'<span>'+t('shift.language')+': '+esc(langLabel(p))+'</span></div><div class="mini-fact">'+icon('briefcase')+'<span>'+t('shift.status')+': '+esc(statusLabelVol(p))+'</span></div>'+(p.physicalCity?'<div class="mini-fact">'+icon('mapPin')+'<span>'+esc(p.physicalCity)+'</span></div>':'')+'</div></div>'; }
-function shiftCard(shift,v,past){ var pids=safePairIds(shift); var partner=null; for(var i=0;i<pids.length;i++) if(pids[i]!==v.id) partner=vol(pids[i]); var confirmed=isVolConfirmed(shift,v.id); var declined=isVolDeclined(shift,v.id); var reported=!!state.reports[shift.id]; var status=past?(declined?'declined':(confirmed?'confirmed':'confirmed')):(declined?'declined':(confirmed?'confirmed':'pending')); var today=todayInTZ(); var isThisWeek=shift.weekStart&&shift.weekEnd&&today>=shift.weekStart&&today<=shift.weekEnd; var showReportBanner=isThisWeek&&!reported&&!past; var reportBanner=showReportBanner?'<div class="stripe-banner"><span style="display:flex;align-items:center;gap:8px">'+icon('clipboard')+t('report.banner')+'</span><button class="btn small" onclick="openReport(\''+esc(shift.id)+'\')">'+t('report.banner.cta')+'</button></div>':''; var pillsHTML='<span class="pill '+status+'"><span class="pill-dot"></span>'+esc(statusLabel(status))+'</span>'; if(isThisWeek) pillsHTML+='<span class="pill unconfirmed"><span class="pill-dot"></span>'+t('common.thisWeek')+'</span>'; var metaHTML='<div class="meta-row">'+icon('calendar')+'<span>'+esc(shift.weekLabel||'')+'</span></div>'; if(partner){ metaHTML+='<div class="meta-row">'+avatarHTML(partner,'small')+'<span>'+t('shift.partner')+': <strong>'+esc(partner.name)+'</strong></span></div>'; metaHTML+='<div class="meta-row">'+icon('phone')+'<span>'+esc(partner.phone||'')+'</span>'+callActionsHTML(partner)+'</div>'; } var expanded=!!state.expanded[shift.id+'_'+v.id]; var moreInfoHTML=''; if(partner){ moreInfoHTML='<button class="btn full secondary" style="margin-top:12px" onclick="toggleExpand(\''+esc(shift.id+'_'+v.id)+'\')">'+icon(expanded?'chevronDown':'info')+' <span>'+t(expanded?'shift.less':'shift.more')+'</span></button>'+(expanded?miniProfileHTML(partner,false)+hospitalInfoHTML(shift.cityId):''); } var actionsHTML=''; if(!past){ if(declined) actionsHTML+='<button class="btn full" onclick="confirmShift(\''+esc(shift.id)+'\',\''+esc(v.id)+'\')">'+icon('check')+' '+t('confirm.reverse')+'</button>'; else if(confirmed) actionsHTML+='<button class="btn full secondary" onclick="declineShift(\''+esc(shift.id)+'\',\''+esc(v.id)+'\')">'+t('confirm.maybe')+'</button>'; else { actionsHTML+='<button class="btn full" onclick="confirmShift(\''+esc(shift.id)+'\',\''+esc(v.id)+'\')">'+icon('check')+' '+t('confirm.shift')+'</button>'; actionsHTML+='<button class="btn full secondary" onclick="declineShift(\''+esc(shift.id)+'\',\''+esc(v.id)+'\')">'+t('confirm.maybe')+'</button>'; } } actionsHTML+='<button class="btn full secondary" onclick="downloadICSById(\''+esc(shift.id)+'\')">'+icon('download')+' <span>'+t('shift.addCal')+'</span></button>'; if(past&&!reported) actionsHTML+='<button class="btn full secondary" onclick="openReport(\''+esc(shift.id)+'\')">'+icon('clipboard')+' <span>'+t('shift.submitReport')+'</span></button>'; else if(reported) actionsHTML+='<div class="muted" style="text-align:center;display:flex;justify-content:center;align-items:center;gap:6px">'+icon('check')+t('shift.reportSubmitted')+'</div>'; var firstHospital=(hospitalsFor(shift.cityId)[0]||{name:cityObj(shift.cityId).name}).name; return '<div class="shift-card '+status+'">'+reportBanner+'<div class="top-row">'+dateBlockHTML(shift.weekStart)+'<div class="shift-content"><div class="shift-location">'+esc(firstHospital)+'</div>'+metaHTML+'</div></div><div class="pills-row">'+pillsHTML+'</div>'+moreInfoHTML+'<div class="shift-actions">'+actionsHTML+'</div></div>'; }
+function shiftCard(shift,v,past){ var pids=safePairIds(shift); var partner=null; for(var i=0;i<pids.length;i++) if(pids[i]!==v.id) partner=vol(pids[i]); var confirmed=isVolConfirmed(shift,v.id); var declined=isVolDeclined(shift,v.id); var reported=!!state.reports[shift.id]; var status=past?(declined?'declined':(confirmed?'confirmed':'confirmed')):(declined?'declined':(confirmed?'confirmed':'pending')); var today=todayInTZ(); var isThisWeek=shift.weekStart&&shift.weekEnd&&today>=shift.weekStart&&today<=shift.weekEnd; var pillsHTML='<span class="pill '+status+'"><span class="pill-dot"></span>'+esc(statusLabel(status))+'</span>'; if(isThisWeek) pillsHTML+='<span class="pill unconfirmed"><span class="pill-dot"></span>'+t('common.thisWeek')+'</span>'; var metaHTML='<div class="meta-row">'+icon('calendar')+'<span>'+esc(shift.weekLabel||'')+'</span></div>'; if(partner){ metaHTML+='<div class="meta-row">'+avatarHTML(partner,'small')+'<span>'+t('shift.partner')+': <strong>'+esc(partner.name)+'</strong></span></div>'; metaHTML+='<div class="meta-row">'+icon('phone')+'<span>'+esc(partner.phone||'')+'</span>'+callActionsHTML(partner)+'</div>'; } var expanded=!!state.expanded[shift.id+'_'+v.id]; var moreInfoHTML=''; if(partner){ moreInfoHTML='<button class="btn full secondary" style="margin-top:12px" onclick="toggleExpand(\''+esc(shift.id+'_'+v.id)+'\')">'+icon(expanded?'chevronDown':'info')+' <span>'+t(expanded?'shift.less':'shift.more')+'</span></button>'+(expanded?miniProfileHTML(partner,false)+hospitalInfoHTML(shift.cityId):''); } var actionsHTML=''; if(!past){ if(declined) actionsHTML+='<button class="btn full" onclick="confirmShift(\''+esc(shift.id)+'\',\''+esc(v.id)+'\')">'+icon('check')+' '+t('confirm.reverse')+'</button>'; else if(confirmed) actionsHTML+='<button class="btn full secondary" onclick="declineShift(\''+esc(shift.id)+'\',\''+esc(v.id)+'\')">'+t('confirm.maybe')+'</button>'; else { actionsHTML+='<button class="btn full" onclick="confirmShift(\''+esc(shift.id)+'\',\''+esc(v.id)+'\')">'+icon('check')+' '+t('confirm.shift')+'</button>'; actionsHTML+='<button class="btn full secondary" onclick="declineShift(\''+esc(shift.id)+'\',\''+esc(v.id)+'\')">'+t('confirm.maybe')+'</button>'; } } actionsHTML+='<button class="btn full secondary" onclick="downloadICSById(\''+esc(shift.id)+'\')">'+icon('download')+' <span>'+t('shift.addCal')+'</span></button>'; if(past&&!reported) actionsHTML+='<button class="btn full secondary" onclick="openReport(\''+esc(shift.id)+'\')">'+icon('clipboard')+' <span>'+t('shift.submitReport')+'</span></button>'; else if(reported) actionsHTML+='<div class="muted" style="text-align:center;display:flex;justify-content:center;align-items:center;gap:6px">'+icon('check')+t('shift.reportSubmitted')+'</div>'; var firstHospital=(hospitalsFor(shift.cityId)[0]||{name:cityObj(shift.cityId).name}).name; return '<div class="shift-card '+status+'">'+'<div class="top-row">'+dateBlockHTML(shift.weekStart)+'<div class="shift-content"><div class="shift-location">'+esc(firstHospital)+'</div>'+metaHTML+'</div></div><div class="pills-row">'+pillsHTML+'</div>'+moreInfoHTML+'<div class="shift-actions">'+actionsHTML+'</div></div>'; }
 function hospitalInfoHTML(cityId){ var hs=hospitalsFor(cityId); if(!hs.length) return ''; var html='<div class="hospital-info"><div style="font-weight:700;margin-bottom:8px">'+t('hospital.title')+'</div>'; hs.forEach(function(h){ if(!(h.address||h.parking||h.checkInDesk||h.mainPhone)) return; html+='<div style="margin-bottom:8px"><strong>'+esc(h.name)+'</strong>'; if(h.address) html+='<div class="hospital-info-row"><strong>'+t('hospital.address')+':</strong><span>'+esc(h.address)+'</span></div>'; if(h.parking) html+='<div class="hospital-info-row"><strong>'+t('hospital.parking')+':</strong><span>'+esc(h.parking)+'</span></div>'; if(h.checkInDesk) html+='<div class="hospital-info-row"><strong>'+t('hospital.checkin')+':</strong><span>'+esc(h.checkInDesk)+'</span></div>'; if(h.mainPhone) html+='<div class="hospital-info-row"><strong>'+t('hospital.phone')+':</strong><span>'+esc(h.mainPhone)+'</span></div>'; html+='</div>'; }); html+='</div>'; return html; }
 function volNotifications(v){ return '<div class="app"><div class="screen-head"><h2 class="h2">'+t('notif.title')+'</h2><div class="home-actions">'+regionChip()+'</div></div>'+notificationsListHTML()+'<div style="margin-top:16px">'+pushCardHTML(v)+'</div></div>'; }
 function volProfile(v){
@@ -1995,7 +1921,7 @@ function coordHome(c){
     annSection+='<div class="muted" style="font-size:0.85em">'+(state.lang==='es'?'No hay anuncios':'No announcements yet')+'</div>';
   }
   annSection+='</div>';
-  return '<div class="app"><div class="screen-head"><h2 class="h2">Welcome, '+esc(firstName)+'</h2><div class="home-actions">'+regionChip()+'</div></div>'+coordCityPills(c)+onCallCard+urgentBanner+unreadBanner+'<div class="action-center-grid"><button class="action-card '+(coverage>=100?'good':'warn')+'" onclick="navTo(\'schedule\')"><div class="ac-label">'+t('action.coverage')+'</div><div class="ac-value">'+coverage+'%</div></button><button class="action-card '+(pending>0?'warn':'good')+'" onclick="navTo(\'approvals\')"><div class="ac-label">'+t('action.pending')+'</div><div class="ac-value">'+pending+'</div></button><button class="action-card '+(needsReplace>0?'danger':'good')+'" onclick="navTo(\'schedule\')"><div class="ac-label">'+t('action.needsReplace')+'</div><div class="ac-value">'+needsReplace+'</div></button><button class="action-card '+(missingReports>0?'warn':'good')+'" onclick="openMissingReportsModal()"><div class="ac-label">'+t('action.missingReports')+'</div><div class="ac-value">'+missingReports+'</div></button></div>'+annSection+'</div>';
+  return '<div class="app"><div class="screen-head"><h2 class="h2">'+t('action.welcome',{name:esc(firstName)})+'</h2><div class="home-actions">'+regionChip()+'</div></div>'+coordCityPills(c)+onCallCard+urgentBanner+unreadBanner+'<div class="action-center-grid"><button class="action-card '+(coverage>=100?'good':'warn')+'" onclick="navTo(\'schedule\')"><div class="ac-label">'+t('action.coverage')+'</div><div class="ac-value">'+coverage+'%</div></button><button class="action-card '+(pending>0?'warn':'good')+'" onclick="navTo(\'approvals\')"><div class="ac-label">'+t('action.pending')+'</div><div class="ac-value">'+pending+'</div></button><button class="action-card '+(needsReplace>0?'danger':'good')+'" onclick="navTo(\'schedule\')"><div class="ac-label">'+t('action.needsReplace')+'</div><div class="ac-value">'+needsReplace+'</div></button><button class="action-card '+(missingReports>0?'warn':'good')+'" onclick="openMissingReportsModal()"><div class="ac-label">'+t('action.missingReports')+'</div><div class="ac-value">'+missingReports+'</div></button></div>'+annSection+'</div>';
 }
 function coordSchedule(c){
   var cityId=state.coordCity;
@@ -2046,11 +1972,11 @@ function coordApprovals(c){
   if(!content) content='<div class="card" style="text-align:center"><div class="empty-illustration">'+icon('check','lg')+'</div><div class="h3">'+t('coord.approvals.empty')+'</div><div class="muted">'+t('coord.approvals.empty.sub')+'</div></div>';
   return '<div class="app"><div class="screen-head"><h2 class="h2">'+t('coord.approvals.title')+'</h2><div class="home-actions">'+regionChip()+'</div></div>'+coordCityPills(c)+'<div class="stack">'+content+'</div></div>';
 }
-function coordReports(c){ var cityId=c.cities[0]; var schedules=state.schedules.filter(function(s){return s.cityId===cityId&&s.status==='approved';}); var total=schedules.length; var submitted=schedules.filter(function(s){return !!state.reports[s.id];}).length; var confirmed=0; schedules.forEach(function(s){var pids=safePairIds(s); if(pids.length&&pids.every(function(pid){return isVolConfirmed(s,pid);})) confirmed++;}); var activeCount=state.vols.filter(function(v){return v.active&&v.cityId===cityId;}).length; var pct=total?Math.round((submitted/total)*100):0; return '<div class="app"><div class="screen-head"><h2 class="h2">'+t('coord.reports.title')+' — '+esc(cityObj(cityId).name)+'</h2><div class="home-actions">'+regionChip()+'</div></div><div class="stack"><div class="card"><div class="h3">'+t('coord.reports.coverage')+'</div><div style="font-size:2.4em;font-weight:800;color:var(--primary);line-height:1.1;margin-top:8px">'+pct+'%</div><div class="muted">'+submitted+' / '+total+'</div></div><div class="card"><div class="kv"><span>'+t('coord.reports.totalShifts')+'</span><span><strong>'+total+'</strong></span></div><div class="kv"><span>'+t('coord.reports.submitted')+'</span><span><strong>'+submitted+'</strong> / '+total+'</span></div><div class="kv"><span>Confirmed pairs</span><span><strong>'+confirmed+'</strong> / '+total+'</span></div><div class="kv"><span>'+t('coord.reports.active')+'</span><span><strong>'+activeCount+'</strong></span></div></div><div class="row wrap"><button class="btn secondary small" onclick="exportCityCSV(\''+esc(cityId)+'\')">'+t('export.csv')+'</button><button class="btn secondary small" onclick="window.print()">'+t('export.pdf')+'</button></div></div></div>'; }
+function coordReports(c){ var cityId=c.cities[0]; var schedules=state.schedules.filter(function(s){return s.cityId===cityId&&s.status==='approved';}); var total=schedules.length; var submitted=schedules.filter(function(s){return !!state.reports[s.id];}).length; var confirmed=0; schedules.forEach(function(s){var pids=safePairIds(s); if(pids.length&&pids.every(function(pid){return isVolConfirmed(s,pid);})) confirmed++;}); var activeCount=state.vols.filter(function(v){return v.active&&v.cityId===cityId;}).length; var totalSeen=0; schedules.forEach(function(s){ totalSeen+=reportCount(state.reports[s.id]); }); var pct=total?Math.round((submitted/total)*100):0; return '<div class="app"><div class="screen-head"><h2 class="h2">'+t('coord.reports.title')+' — '+esc(cityObj(cityId).name)+'</h2><div class="home-actions">'+regionChip()+'</div></div><div class="stack"><div class="card"><div class="h3">'+t('coord.reports.coverage')+'</div><div style="font-size:2.4em;font-weight:800;color:var(--primary);line-height:1.1;margin-top:8px">'+pct+'%</div><div class="muted">'+submitted+' / '+total+'</div></div><div class="card"><div class="kv"><span>'+t('coord.reports.totalShifts')+'</span><span><strong>'+total+'</strong></span></div><div class="kv"><span>'+t('coord.reports.submitted')+'</span><span><strong>'+submitted+'</strong> / '+total+'</span></div><div class="kv"><span>Confirmed pairs</span><span><strong>'+confirmed+'</strong> / '+total+'</span></div><div class="kv"><span>Publishers seen</span><span><strong>'+totalSeen+'</strong></span></div><div class="kv"><span>'+t('coord.reports.active')+'</span><span><strong>'+activeCount+'</strong></span></div></div><div class="row wrap"><button class="btn secondary small" onclick="exportCityCSV(\''+esc(cityId)+'\')">'+t('export.csv')+'</button><button class="btn secondary small" onclick="window.print()">'+t('export.pdf')+'</button></div></div></div>'; }
 function coordProfile(c){
   var langActive=state.lang,themeActive=state.theme,fontActive=state.font;
   var photo=c.photo||'';
-  return '<div class="app"><div class="screen-head"><h2 class="h2">'+t('profile.title')+'</h2><div class="home-actions">'+regionChip()+'</div></div><div class="card stack"><div class="row">'+avatarHTML(c,'xl')+'<div style="flex:1;min-width:0"><div style="font-weight:800;font-size:1.15em">'+esc(c.name)+'</div><div class="muted">'+esc(t('role.coord'))+' \u00b7 '+esc((c.cities||[]).map(function(id){return cityObj(id).name;}).join(', '))+'</div><div class="row wrap" style="margin-top:10px"><button class="btn secondary xs" onclick="editCoordSelfModal(\''+esc(c.id)+'\')">'+icon('edit')+' '+t('common.edit')+'</button><button class="btn secondary xs" onclick="pickCoordPhoto()">'+icon('camera')+' '+(photo?t('profile.changePhoto'):t('profile.addPhoto'))+'</button>'+(photo?'<button class="btn secondary xs" onclick="removeCoordPhoto()">'+t('profile.removePhoto')+'</button>':'')+'<input id="coordPhotoInput" type="file" accept="image/*" style="display:none" onchange="onCoordPhotoSelected(event)"></div></div></div></div><div class="card stack" style="margin-top:12px"><h3 class="h3">'+t('profile.settings')+'</h3><div class="toggle-row"><label style="margin:0;color:var(--text-primary);font-size:1em;font-weight:700">'+t('profile.language')+'</label><div class="toggle-group"><button class="'+(langActive==='en'?'active':'')+'" onclick="setLang(\'en\')">'+t('profile.lang.en')+'</button><button class="'+(langActive==='es'?'active':'')+'" onclick="setLang(\'es\')">'+t('profile.lang.es')+'</button></div></div><div class="toggle-row"><label style="margin:0;color:var(--text-primary);font-size:1em;font-weight:700">'+t('profile.display')+'</label><div class="toggle-group"><button class="'+(themeActive==='light'?'active':'')+'" onclick="setTheme(\'light\')">'+t('profile.light')+'</button><button class="'+(themeActive==='dark'?'active':'')+'" onclick="setTheme(\'dark\')">'+t('profile.dark')+'</button></div></div><div class="toggle-row"><label style="margin:0;color:var(--text-primary);font-size:1em;font-weight:700">'+t('profile.textsize')+'</label><div class="toggle-group"><button class="'+(fontActive==='normal'?'active':'')+'" onclick="setFont(\'normal\')">'+t('profile.small')+'</button><button class="'+(fontActive==='large'?'active':'')+'" onclick="setFont(\'large\')">'+t('profile.big')+'</button><button class="'+(fontActive==='xlarge'?'active':'')+'" onclick="setFont(\'xlarge\')">'+t('profile.big')+'+</button></div></div></div>'+pushCardHTML(c)+(window.__deferredInstallPrompt?'<button class="btn secondary full" style="margin-top:12px" onclick="installPWA()">Install app</button>':'')+'<button class="btn secondary full" style="margin-top:12px" onclick="openChangePasswordModal()">Change password</button><button class="btn danger full" style="margin-top:12px" onclick="logout()">'+t('profile.logout')+'</button></div>';
+  return '<div class="app"><div class="screen-head"><h2 class="h2">'+t('profile.title')+'</h2><div class="home-actions">'+regionChip()+'</div></div><div class="card stack"><div class="row">'+avatarHTML(c,'xl')+'<div style="flex:1;min-width:0"><div style="font-weight:800;font-size:1.15em">'+esc(c.name)+'</div><div class="muted">'+esc(t('role.coord'))+' \u00b7 '+esc((c.cities||[]).map(function(id){return cityObj(id).name;}).join(', '))+'</div><div class="row wrap" style="margin-top:10px"><button class="btn secondary xs" onclick="editCoordSelfModal(\''+esc(c.id)+'\')">'+icon('edit')+' '+t('common.edit')+'</button><button class="btn secondary xs" onclick="pickCoordPhoto()">'+icon('camera')+' '+(photo?t('profile.changePhoto'):t('profile.addPhoto'))+'</button>'+(photo?'<button class="btn secondary xs" onclick="removeCoordPhoto()">'+t('profile.removePhoto')+'</button>':'')+'<input id="coordPhotoInput" type="file" accept="image/*" style="display:none" onchange="onCoordPhotoSelected(event)"></div></div></div></div><div class="card stack" style="margin-top:12px"><h3 class="h3">'+t('profile.settings')+'</h3><div class="toggle-row"><label style="margin:0;color:var(--text-primary);font-size:1em;font-weight:700">'+t('profile.language')+'</label><div class="toggle-group"><button class="'+(langActive==='en'?'active':'')+'" onclick="setLang(\'en\')">'+t('profile.lang.en')+'</button><button class="'+(langActive==='es'?'active':'')+'" onclick="setLang(\'es\')">'+t('profile.lang.es')+'</button></div></div><div class="toggle-row"><label style="margin:0;color:var(--text-primary);font-size:1em;font-weight:700">'+t('profile.display')+'</label><div class="toggle-group"><button class="'+(themeActive==='light'?'active':'')+'" onclick="setTheme(\'light\')">'+t('profile.light')+'</button><button class="'+(themeActive==='dark'?'active':'')+'" onclick="setTheme(\'dark\')">'+t('profile.dark')+'</button></div></div><div class="toggle-row"><label style="margin:0;color:var(--text-primary);font-size:1em;font-weight:700">'+t('profile.textsize')+'</label><div class="toggle-group"><button class="'+(fontActive==='normal'?'active':'')+'" onclick="setFont(\'normal\')">'+t('profile.small')+'</button><button class="'+(fontActive==='large'?'active':'')+'" onclick="setFont(\'large\')">'+t('profile.big')+'</button><button class="'+(fontActive==='xlarge'?'active':'')+'" onclick="setFont(\'xlarge\')">'+t('profile.big')+'+</button></div></div></div>'+pushCardHTML(c)+(window.__deferredInstallPrompt?'<button class="btn secondary full" style="margin-top:12px" onclick="installPWA()">Install app</button>':'')+'<button class="btn secondary full" style="margin-top:12px" onclick="openChangePasswordModal()">Change password</button>' + '<div class="card stack" style="margin-top:12px"><button class="btn secondary full" onclick="showHowTo()">' + t('profile.howto') + '</button></div>' + '<button class="btn danger full" style="margin-top:12px" onclick="logout()">' + t('profile.logout') + '</button></div>';
 }
 function editCoordSelfModal(cid){ var c=coord(cid); if(!c) return; var prev=document.getElementById('editCoordSelfOverlay'); if(prev) prev.remove(); var overlay=document.createElement('div'); overlay.className='modal-bg'; overlay.id='editCoordSelfOverlay'; overlay.onclick=function(e){if(e.target===overlay)overlay.remove();}; overlay.innerHTML='<div class="modal stack"><h2 class="h2">'+t('coord.editTitle')+'</h2><div><label>'+t('admin.vol.name')+'</label><input id="ecsName" value="'+esc(c.name||'')+'"></div><div><label>'+t('coord.phone')+'</label><input id="ecsPhone" type="tel" value="'+esc(c.phone||'')+'"></div><div><label>'+t('coord.email')+'</label><input id="ecsEmail" type="email" value="'+esc(c.email||'')+'"></div><div class="row"><button class="btn full" onclick="saveCoordSelf(\''+esc(cid)+'\')">'+t('common.save')+'</button><button class="btn secondary full" onclick="document.getElementById(\'editCoordSelfOverlay\').remove()">'+t('common.cancel')+'</button></div></div>'; document.body.appendChild(overlay); }
 function saveCoordSelf(cid){ var data={name:$('#ecsName').value.trim(),phone:$('#ecsPhone').value.trim(),email:$('#ecsEmail').value.trim()}; db.doc('coordinators/'+cid).update(data).then(function(){ document.getElementById('editCoordSelfOverlay').remove(); logAudit('coord.edited','coordinator',cid,{}); toast(t('coord.saved')); }).catch(function(){ toast(t('error.generic')); }); }
@@ -2069,21 +1995,80 @@ function adminHome(){
   var missing=state.schedules.filter(function(s){return s.weekEnd<today&&!state.reports[s.id];}).length;
   var uc=unreadNotifCount();
   var unreadBanner=uc>0?'<div class="card stack" style="margin-bottom:12px"><div class="row between"><span>'+icon('bell')+' '+uc+' new notification(s)</span><button class="btn small" onclick="navTo(\'notifications\')">'+t('urgent.review')+'</button></div></div>':'';
-  return '<div class="app"><div class="screen-head"><h2 class="h2">Welcome, '+esc(firstName)+'</h2><div class="home-actions">'+regionChip()+'</div></div>'+unreadBanner+'<div class="action-center-grid"><button class="action-card '+(drafts>0?'warn':'good')+'" onclick="navTo(\'schedule\')"><div class="ac-label">Drafts</div><div class="ac-value">'+drafts+'</div></button><button class="action-card '+(pending>0?'warn':'good')+'" onclick="navTo(\'schedule\')"><div class="ac-label">'+t('action.pending')+'</div><div class="ac-value">'+pending+'</div></button><button class="action-card '+(needsReplace>0?'danger':'good')+'" onclick="navTo(\'schedule\')"><div class="ac-label">'+t('action.needsReplace')+'</div><div class="ac-value">'+needsReplace+'</div></button><button class="action-card '+(missing>0?'warn':'good')+'" onclick="openMissingReportsModal()"><div class="ac-label">'+t('action.missingReports')+'</div><div class="ac-value">'+missing+'</div></button></div><div class="card stack"><button class="btn secondary pill full" onclick="openBroadcastModal()">'+icon('send')+' Broadcast message</button><button class="btn secondary full" onclick="navTo(\'notifications\')">'+icon('bell')+' Notifications'+(uc>0?' ('+uc+' unread)':'')+'</button></div></div>';
+  return '<div class="app"><div class="screen-head"><h2 class="h2">'+t('action.welcome',{name:esc(firstName)})+'</h2><div class="home-actions">'+regionChip()+'</div></div>'+unreadBanner+'<div class="action-center-grid"><button class="action-card '+(drafts>0?'warn':'good')+'" onclick="navTo(\'schedule\')"><div class="ac-label">Drafts</div><div class="ac-value">'+drafts+'</div></button><button class="action-card '+(pending>0?'warn':'good')+'" onclick="navTo(\'schedule\')"><div class="ac-label">'+t('action.pending')+'</div><div class="ac-value">'+pending+'</div></button><button class="action-card '+(needsReplace>0?'danger':'good')+'" onclick="navTo(\'schedule\')"><div class="ac-label">'+t('action.needsReplace')+'</div><div class="ac-value">'+needsReplace+'</div></button><button class="action-card '+(missing>0?'warn':'good')+'" onclick="openMissingReportsModal()"><div class="ac-label">'+t('action.missingReports')+'</div><div class="ac-value">'+missing+'</div></button></div><div class="card stack"><button class="btn secondary pill full" onclick="openBroadcastModal()">'+icon('send')+' Broadcast message</button><button class="btn secondary full" onclick="navTo(\'notifications\')">'+icon('bell')+' Notifications'+(uc>0?' ('+uc+' unread)':'')+'</button></div></div>';
 }
 function adminProfile(){
   var langActive=state.lang,themeActive=state.theme,fontActive=state.font;
   var pv=null;
   for(var i=0;i<state.vols.length;i++) if(state.vols[i].email&&state.session.email&&state.vols[i].email.toLowerCase()===state.session.email.toLowerCase()){pv=state.vols[i];break;}
   var photoControls=pv?'<div class="row wrap" style="margin-top:10px"><button class="btn secondary small" onclick="editVolunteerModal(\''+esc(pv.id)+'\')">'+icon('edit')+' '+t('common.edit')+'</button></div>':'';
-  return '<div class="app"><div class="screen-head"><h2 class="h2">'+t('profile.title')+'</h2><div class="home-actions">'+regionChip()+'</div></div><div class="card stack"><div class="row">'+avatarHTML(pv,'xl')+'<div style="flex:1;min-width:0"><div style="font-weight:800;font-size:1.15em">'+esc(state.session.name||'')+'</div><div class="muted">'+esc(state.session.email||'')+'</div>'+photoControls+'</div></div></div><div class="card stack" style="margin-top:12px"><h3 class="h3">'+t('profile.settings')+'</h3><div class="toggle-row"><label style="margin:0;color:var(--text-primary);font-size:1em;font-weight:700">'+t('profile.language')+'</label><div class="toggle-group"><button class="'+(langActive==='en'?'active':'')+'" onclick="setLang(\'en\')">'+t('profile.lang.en')+'</button><button class="'+(langActive==='es'?'active':'')+'" onclick="setLang(\'es\')">'+t('profile.lang.es')+'</button></div></div><div class="toggle-row"><label style="margin:0;color:var(--text-primary);font-size:1em;font-weight:700">'+t('profile.display')+'</label><div class="toggle-group"><button class="'+(themeActive==='light'?'active':'')+'" onclick="setTheme(\'light\')">'+t('profile.light')+'</button><button class="'+(themeActive==='dark'?'active':'')+'" onclick="setTheme(\'dark\')">'+t('profile.dark')+'</button></div></div><div class="toggle-row"><label style="margin:0;color:var(--text-primary);font-size:1em;font-weight:700">'+t('profile.textsize')+'</label><div class="toggle-group"><button class="'+(fontActive==='normal'?'active':'')+'" onclick="setFont(\'normal\')">'+t('profile.small')+'</button><button class="'+(fontActive==='large'?'active':'')+'" onclick="setFont(\'large\')">'+t('profile.big')+'</button><button class="'+(fontActive==='xlarge'?'active':'')+'" onclick="setFont(\'xlarge\')">'+t('profile.big')+'+</button></div></div></div>'+pushCardHTML(pv)+'<div class="card stack" style="margin-top:12px"><button class="btn secondary full" onclick="navTo(\'notifications\')">'+icon('bell')+' '+t('nav.notifications')+'</button></div>'+(window.__deferredInstallPrompt?'<button class="btn secondary full" style="margin-top:12px" onclick="installPWA()">Install app</button>':'')+(state.session.role!=='owner'?'<button class="btn secondary full" style="margin-top:12px" onclick="openChangePasswordModal()">Change password</button>':'')+'<button class="btn danger full" style="margin-top:12px" onclick="logout()">'+t('profile.logout')+'</button></div>';
+  return '<div class="app"><div class="screen-head"><h2 class="h2">'+t('profile.title')+'</h2><div class="home-actions">'+regionChip()+'</div></div><div class="card stack"><div class="row">'+avatarHTML(pv,'xl')+'<div style="flex:1;min-width:0"><div style="font-weight:800;font-size:1.15em">'+esc(state.session.name||'')+'</div><div class="muted">'+esc(state.session.email||'')+'</div>'+photoControls+'</div></div></div><div class="card stack" style="margin-top:12px"><h3 class="h3">'+t('profile.settings')+'</h3><div class="toggle-row"><label style="margin:0;color:var(--text-primary);font-size:1em;font-weight:700">'+t('profile.language')+'</label><div class="toggle-group"><button class="'+(langActive==='en'?'active':'')+'" onclick="setLang(\'en\')">'+t('profile.lang.en')+'</button><button class="'+(langActive==='es'?'active':'')+'" onclick="setLang(\'es\')">'+t('profile.lang.es')+'</button></div></div><div class="toggle-row"><label style="margin:0;color:var(--text-primary);font-size:1em;font-weight:700">'+t('profile.display')+'</label><div class="toggle-group"><button class="'+(themeActive==='light'?'active':'')+'" onclick="setTheme(\'light\')">'+t('profile.light')+'</button><button class="'+(themeActive==='dark'?'active':'')+'" onclick="setTheme(\'dark\')">'+t('profile.dark')+'</button></div></div><div class="toggle-row"><label style="margin:0;color:var(--text-primary);font-size:1em;font-weight:700">'+t('profile.textsize')+'</label><div class="toggle-group"><button class="'+(fontActive==='normal'?'active':'')+'" onclick="setFont(\'normal\')">'+t('profile.small')+'</button><button class="'+(fontActive==='large'?'active':'')+'" onclick="setFont(\'large\')">'+t('profile.big')+'</button><button class="'+(fontActive==='xlarge'?'active':'')+'" onclick="setFont(\'xlarge\')">'+t('profile.big')+'+</button></div></div></div>'+pushCardHTML(pv)+'<div class="card stack" style="margin-top:12px"><button class="btn secondary full" onclick="navTo(\'notifications\')">'+icon('bell')+' '+t('nav.notifications')+'</button></div>'+(window.__deferredInstallPrompt?'<button class="btn secondary full" style="margin-top:12px" onclick="installPWA()">Install app</button>':'')+(state.session.role!=='owner'?'<button class="btn secondary full" style="margin-top:12px" onclick="openChangePasswordModal()">Change password</button>':'')+'' + '<div class="card stack" style="margin-top:12px"><button class="btn secondary full" onclick="showHowTo()">' + t('profile.howto') + '</button></div>' + '<button class="btn danger full" style="margin-top:12px" onclick="logout()">' + t('profile.logout') + '</button></div>';
 }
 function adminSchedule(){ var byCity={}; state.schedules.forEach(function(s){(byCity[s.cityId]=byCity[s.cityId]||[]).push(s);}); var cityBlocks=state.cities.filter(function(ci){return byCity[ci.id];}).map(function(ci){ var items=byCity[ci.id].sort(function(a,b){return (a.weekStart||'').localeCompare(b.weekStart||'');}); var draftCount=items.filter(function(s){return s.status==='draft';}).length; var presentBar=draftCount>0?'<div class="present-bar"><span>'+t('present.allDrafts',{n:draftCount})+'</span><button class="btn small" onclick="presentAllForCity(\''+esc(ci.id)+'\')">'+icon('send')+' '+t('present.button')+'</button></div>':''; var rows=items.map(function(s){ var pids=safePairIds(s); var p0=vol(pids[0]),p1=vol(pids[1]); var declinedIds=getDeclinesForShift(s); var declinedNames=declinedIds.map(function(id){var v=vol(id);return v?v.name:id;}).join(', '); var effStatus=effectiveShiftStatus(s); var statusClass=effStatus==='confirmed'?'confirmed':(effStatus==='declined'?'declined':'pending'); var statusText=s.status==='draft'?t('shift.draft'):(effStatus==='declined'?t('shift.needsReplacement'):(s.status==='pending_approval'?t('shift.awaiting'):statusLabel(statusClass))); var rowActions=''; if(s.status==='draft') rowActions+='<button class="btn small" onclick="presentSchedule(\''+esc(s.id)+'\')">'+icon('send')+' '+t('present.button')+'</button>'; if(declinedIds.length>0) rowActions+='<button class="btn small" onclick="openReplaceModal(\''+esc(ci.id)+'\',\''+esc(s.weekStart)+'\',\''+esc(s.id)+'\')">'+t('coord.replace')+'</button>'; if(declinedIds.length===1) rowActions+='<button class="btn secondary small" onclick="openSwapOneModal(\''+esc(s.id)+'\',\''+esc(declinedIds[0])+'\')">'+t('coord.swapPartner')+'</button>'; rowActions+='<button class="btn secondary small" onclick="downloadICSById(\''+esc(s.id)+'\')">'+t('coord.downloadIcs')+'</button><button class="btn secondary small" onclick="confirmDeleteShift(\''+esc(s.id)+'\')">'+icon('trash')+'</button>'; var claimCount=s.claimRequests?Object.keys(s.claimRequests).length:0; return '<div class="card stack"><div class="row between"><div><strong>'+esc(s.weekLabel||'')+'</strong></div><span class="pill '+statusClass+'"><span class="pill-dot"></span>'+esc(statusText)+'</span></div><div class="meta-row">'+icon('users')+'<span><strong>'+esc(p0?p0.name:'')+'</strong> + <strong>'+esc(p1?p1.name:'')+'</strong></span></div>'+(declinedNames?'<div class="decline-note">'+icon('info')+t('shift.declinedBy')+': '+esc(declinedNames)+'</div>':'')+(claimCount>0?'<div class="muted">'+claimCount+' claim(s) pending</div>':'')+'<div class="row wrap">'+rowActions+'</div></div>'; }).join(''); return '<div style="margin-bottom:24px"><div class="h3" style="margin-bottom:8px">'+esc(ci.name)+'</div>'+presentBar+'<div class="stack">'+rows+'</div></div>'; }).join(''); var emptyCities=state.cities.filter(function(ci){return !byCity[ci.id];}).map(function(ci){ return '<div class="card"><div class="h3">'+esc(ci.name)+'</div><div class="muted">'+esc(hospitalsFor(ci.id).map(function(h){return h.name;}).join(' · '))+'</div><div class="muted" style="margin-top:8px">No schedules yet — build them in Suggest Pair.</div></div>'; }).join(''); return '<div class="app"><div class="screen-head"><h2 class="h2">'+t('coord.schedule.title')+'</h2><div class="home-actions">'+regionChip()+'</div></div><div class="stack">'+cityBlocks+emptyCities+'</div></div>'; }
-function presentSchedule(id){ return db.doc('schedules/'+id).update({status:'pending_approval',presentedAt:new Date().toISOString(),presentedBy:state.session.name}).then(function(){ logAudit('schedule.presented','schedule',id,{}); toast(t('present.done')); }).catch(function(){ toast(t('error.perm')); }); }
-function presentAllForCity(cityId){ var drafts=state.schedules.filter(function(s){return s.cityId===cityId&&s.status==='draft';}); if(!drafts.length) return toast(t('present.noDrafts')); if(!confirm(t('present.confirm',{n:drafts.length}))) return; var batch=db.batch(); var now=new Date().toISOString(); drafts.forEach(function(s){ batch.update(db.doc('schedules/'+s.id),{status:'pending_approval',presentedAt:now,presentedBy:state.session.name}); }); return batch.commit().then(function(){ logAudit('schedule.presented','city',cityId,{count:drafts.length}); toast(t('present.doneAll')); }).catch(function(){ toast(t('error.perm')); }); }
+function presentSchedule(id){
+  var shift=null; for(var i=0;i<state.schedules.length;i++) if(state.schedules[i].id===id) shift=state.schedules[i];
+  return db.doc('schedules/'+id).update({status:'pending_approval',presentedAt:new Date().toISOString(),presentedBy:state.session.name}).then(function(){
+    logAudit('schedule.presented','schedule',id,{});
+    if(shift) notifyCoordinatorsForCity(shift.cityId,'schedule_presented',
+      'Schedule awaiting your approval','Horario esperando tu aprobación',
+      'A schedule for '+shift.weekLabel+' needs your approval.','Un horario para '+shift.weekLabel+' necesita tu aprobación.',
+      {shiftId:id,cityId:shift.cityId,weekLabel:shift.weekLabel});
+    toast(t('present.done'));
+  }).catch(function(){ toast(t('error.perm')); });
+}
+function presentAllForCity(cityId){
+  var drafts=state.schedules.filter(function(s){return s.cityId===cityId&&s.status==='draft';});
+  if(!drafts.length) return toast(t('present.noDrafts'));
+  if(!confirm(t('present.confirm',{n:drafts.length}))) return;
+  var batch=db.batch(), now=new Date().toISOString();
+  drafts.forEach(function(s){ batch.update(db.doc('schedules/'+s.id),{status:'pending_approval',presentedAt:now,presentedBy:state.session.name}); });
+  return batch.commit().then(function(){
+    logAudit('schedule.presented','city',cityId,{count:drafts.length});
+    notifyCoordinatorsForCity(cityId,'schedule_presented',
+      drafts.length+' schedules awaiting your approval',drafts.length+' horarios esperando tu aprobación',
+      drafts.length+' schedules in '+cityObj(cityId).name+' need your approval.',drafts.length+' horarios en '+cityObj(cityId).name+' necesitan tu aprobación.',
+      {cityId:cityId,count:drafts.length});
+    toast(t('present.doneAll'));
+  }).catch(function(){ toast(t('error.perm')); });
+}
 function confirmDeleteShift(id){ if(!confirm(t('delete.shift.confirm'))) return; return db.doc('schedules/'+id).delete().then(function(){return clearDeclinesForShift(id);}).then(function(){logAudit('schedule.deleted','schedule',id,{});toast(t('coord.deny'));}).catch(function(){toast(t('error.perm'));}); }
 function adminVolunteers(){ var cityBlocks=state.cities.map(function(ci){ var list=state.vols.filter(function(v){return v.active&&v.cityId===ci.id;}).sort(function(a,b){return (a.name||'').localeCompare(b.name||'');}); var inactive=state.vols.filter(function(v){return !v.active&&v.cityId===ci.id;}); if(!list.length&&!inactive.length) return ''; var rows=list.map(function(v){ return '<div class="kv"><span>'+esc(v.name)+(v.isAdmin?' <span class="pill info">'+t('role.admin')+'</span>':'')+(v.isOwner?' <span class="pill unconfirmed">'+t('role.owner')+'</span>':'')+'</span><span class="muted">'+esc(langLabel(v))+' · '+esc(statusLabelVol(v))+' <button class="btn secondary small" style="margin-left:6px;min-height:32px;padding:4px 8px;font-size:.8em" onclick="openVolunteerHistory(\''+esc(v.id)+'\')">'+t('admin.vol.history')+'</button> <button class="btn secondary small" style="min-height:32px;padding:4px 8px;font-size:.8em" onclick="editVolunteerModal(\''+esc(v.id)+'\')">'+t('admin.vol.edit')+'</button></span></div>'; }).join(''); var inactRows=inactive.map(function(v){ return '<div class="kv"><span>'+esc(v.name)+' <span class="pill warn">inactive</span></span><span class="muted"><button class="btn secondary small" style="min-height:32px;padding:4px 8px;font-size:.8em" onclick="reactivateVolunteer(\''+esc(v.id)+'\')">Reactivate</button> <button class="btn secondary small" style="min-height:32px;padding:4px 8px;font-size:.8em" onclick="editVolunteerModal(\''+esc(v.id)+'\')">'+t('admin.vol.edit')+'</button></span></div>'; }).join(''); return '<div class="card"><div class="h3">'+esc(ci.name)+' <span class="muted" style="font-weight:400">('+list.length+')</span></div>'+rows+inactRows+'</div>'; }).join(''); return '<div class="app"><div class="screen-head"><h2 class="h2">'+t('admin.vol.title')+'</h2><div class="home-actions">'+regionChip()+'</div></div><button class="btn full" onclick="addVolunteerModal()">'+t('admin.vol.add')+'</button><div class="stack" style="margin-top:12px">'+cityBlocks+'</div></div>'; }
 function getSecondaryAuth(){ var secApp; try{ secApp=firebase.app('Secondary'); }catch(e){ secApp=firebase.initializeApp(firebaseConfig,'Secondary'); } return secApp.auth(); }
+
+
+function getAdminEmails(){
+  var list=[];
+  var src=(state.admins&&state.admins.length)?state.admins:DEFAULT_ADMINS;
+  src.forEach(function(a){
+    var e=String((a&&(a.email||a.id))||'').toLowerCase().trim();
+    if(e&&list.indexOf(e)===-1) list.push(e);
+  });
+  return list;
+}
+function notifyUsers(userIds,type,titleEn,titleEs,bodyEn,bodyEs,extra){
+  var ids=[],seen={};
+  (userIds||[]).forEach(function(id){
+    var k=String(id||'').toLowerCase(); if(!k||seen[k]) return; seen[k]=1; ids.push(id);
+  });
+  if(!ids.length) return Promise.resolve(0);
+  var batch=db.batch(), nowIso=new Date().toISOString(), exp=addDays(todayInTZ(),30);
+  ids.forEach(function(uid,i){
+    var docId=type+'_'+Date.now()+'_'+i+'_'+Math.random().toString(36).slice(2,8)+'_'+String(uid).replace(/[^a-zA-Z0-9]/g,'_');
+    var doc={userId:uid,type:type,titleEn:titleEn||'',titleEs:titleEs||'',bodyEn:bodyEn||'',bodyEs:bodyEs||'',read:false,dismissed:false,createdAt:nowIso,expiresAt:exp};
+    if(extra) for(var k in extra) doc[k]=extra[k];
+    batch.set(db.doc('notifications/'+docId),doc);
+  });
+  return batch.commit().then(function(){return ids.length;}).catch(function(){return 0;});
+}
+function notifyAdmins(type,titleEn,titleEs,bodyEn,bodyEs,extra){
+  return notifyUsers(getAdminEmails(),type,titleEn,titleEs,bodyEn,bodyEs,extra);
+}
+function notifyCoordinatorsForCity(cityId,type,titleEn,titleEs,bodyEn,bodyEs,extra){
+  var targets=[];
+  state.coords.forEach(function(c){ if(c.cities&&c.cities.indexOf(cityId)!==-1) targets.push(c.id); });
+  return notifyUsers(targets,type,titleEn,titleEs,bodyEn,bodyEs,extra);
+}
+
 function nextVolunteerId(){ return 'v' + db.collection('volunteers').doc().id; }
 function nextCoordinatorId(){ var max=0; state.coords.forEach(function(c){var m=/^c(\d+)$/.exec(c.id||''); if(m) max=Math.max(max,parseInt(m[1],10));}); return 'c'+String(max+1).padStart(3,'0'); }
 function addVolunteerModal(){ var prev=document.getElementById('addVolOverlay'); if(prev) prev.remove(); var overlay=document.createElement('div'); overlay.className='modal-bg'; overlay.id='addVolOverlay'; overlay.onclick=function(e){if(e.target===overlay)overlay.remove();}; var cityOpts=state.cities.map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>';}).join(''); overlay.innerHTML='<div class="modal stack"><h2 class="h2">'+t('admin.vol.addTitle')+'</h2><div><label>'+t('admin.vol.name')+'</label><input id="avName"></div><div><label>'+t('login.phone')+'</label><input id="avPhone" type="tel" placeholder="(956) 555-1234"></div><div><label>'+t('admin.vol.email')+'</label><input id="avEmail" type="email"></div><div><label>'+t('admin.vol.city')+'</label><select id="avCity">'+cityOpts+'</select></div><div><label>'+t('admin.vol.language')+'</label><select id="avLang"><option value="bilingual">'+t('admin.vol.langBilingual')+'</option><option value="mono_es">'+t('admin.vol.langMonoEs')+'</option><option value="mono_en">'+t('admin.vol.langMonoEn')+'</option></select></div><div><label>'+t('admin.vol.status')+'</label><select id="avStatus"><option value="full_time">'+t('status.full_time')+'</option><option value="part_time">'+t('status.part_time')+'</option><option value="retired">'+t('status.retired')+'</option></select></div><label style="display:flex;align-items:center;gap:10px;margin-top:8px;color:var(--text-primary);font-weight:600"><input type="checkbox" id="avActive" checked style="width:24px;height:24px;min-height:24px"> '+t('admin.vol.active')+'</label><div class="row"><button class="btn full" onclick="createNewVolunteer()">'+t('common.save')+'</button><button class="btn secondary full" onclick="document.getElementById(\'addVolOverlay\').remove()">'+t('common.cancel')+'</button></div></div>'; document.body.appendChild(overlay); }
@@ -2115,15 +2100,17 @@ function deleteVolunteer(vid){
 function openVolunteerHistory(vid){ var v=vol(vid); if(!v) return; var prev=document.getElementById('volHistOverlay'); if(prev) prev.remove(); var myShifts=state.schedules.filter(function(s){return safePairIds(s).indexOf(vid)!==-1;}).sort(function(a,b){return (b.weekStart||'').localeCompare(a.weekStart||'');}); var myReports=myShifts.filter(function(s){return !!state.reports[s.id];}); var history=myShifts.slice(0,20).map(function(s){ var declined=isVolDeclined(s,vid),confirmed=isVolConfirmed(s,vid); var badge=declined?'<span class="pill declined"><span class="pill-dot"></span>'+t('shift.declined')+'</span>':(confirmed?'<span class="pill confirmed"><span class="pill-dot"></span>'+t('shift.confirmed')+'</span>':'<span class="pill unconfirmed"><span class="pill-dot"></span>'+t('shift.waiting')+'</span>'); return '<div class="kv"><span>'+esc(s.weekLabel||'')+'</span><span>'+badge+'</span></div>'; }).join(''); var overlay=document.createElement('div'); overlay.className='modal-bg'; overlay.id='volHistOverlay'; overlay.onclick=function(e){if(e.target===overlay)overlay.remove();}; overlay.innerHTML='<div class="modal stack"><h2 class="h2">'+t('history.title')+'</h2><div class="row">'+avatarHTML(v)+'<div><strong>'+esc(v.name)+'</strong><div class="muted">'+esc(cityObj(v.cityId).name)+' · '+esc(langLabel(v))+' · '+esc(statusLabelVol(v))+'</div></div></div><div class="card stack"><div class="h3">'+t('history.shifts')+'</div>'+(history||'<div class="muted">—</div>')+'</div><div class="card stack"><div class="h3">'+t('history.reports')+'</div><div class="muted">'+myReports.length+' / '+myShifts.length+'</div></div><button class="btn full secondary" onclick="document.getElementById(\'volHistOverlay\').remove()">'+t('common.close')+'</button></div>'; document.body.appendChild(overlay); }
 function adminSuggest(){
   var cityOpts=state.cities.map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>';}).join('');
-  var weeks=makeWeeks(12);
+  if(!state.suggestRange) state.suggestRange=12;
+  var weeks=makeWeeks(state.suggestRange);
   var weekOpts=weeks.map(function(w){return '<option value="'+esc(w.start)+'">'+esc(w.label)+'</option>';}).join('');
   setTimeout(function(){ if($('#suggestCity')) rerollSuggest(); },100);
   setTimeout(function(){ renderManualPick(); },200);
-  return '<div class="app"><div class="screen-head"><h2 class="h2">'+t('admin.suggest.title')+'</h2><div class="home-actions">'+regionChip()+'</div></div><div class="muted" style="margin-bottom:12px">'+t('admin.suggest.sub')+'</div><div class="card stack"><div><label>'+t('admin.suggest.city')+'</label><select id="suggestCity" onchange="rerollSuggest()">'+cityOpts+'</select></div><div><label>'+t('admin.suggest.week')+'</label><select id="suggestWeek" onchange="rerollSuggest()">'+weekOpts+'</select></div><button class="btn secondary full" onclick="rerollSuggest()">'+icon('shuffle')+' <span>'+t('admin.suggest.reroll')+'</span></button><div id="suggestResults" class="stack"></div></div><div class="card stack" style="margin-top:12px"><button class="btn secondary full" onclick="toggleManualPick()">'+icon('edit')+' Pick manually</button><div id="manualPickSection"></div></div></div>';
+  return '<div class="app"><div class="screen-head"><h2 class="h2">'+t('admin.suggest.title')+'</h2><div class="home-actions">'+regionChip()+'</div></div><div class="muted" style="margin-bottom:12px">'+t('admin.suggest.sub')+'</div><div class="card stack"><div><label>'+t('admin.suggest.city')+'</label><select id="suggestCity" onchange="rerollSuggest()">'+cityOpts+'</select></div>'+'<div><label>Range</label><select id="suggestRange" onchange="state.suggestRange=parseInt(this.value,10);render()">'+[12,26,52].map(function(n){return '<option value="'+n+'"'+(state.suggestRange===n?' selected':'')+'>'+(n===12?'12 weeks (3 mo)':n===26?'26 weeks (6 mo)':'52 weeks (1 yr)')+'</option>';}).join('')+'</select></div>'+'<div><label>'+t('admin.suggest.week')+'</label><select id="suggestWeek" onchange="rerollSuggest()">'+weekOpts+'</select></div><button class="btn secondary full" onclick="rerollSuggest()">'+icon('shuffle')+' <span>'+t('admin.suggest.reroll')+'</span></button><div id="suggestResults" class="stack"></div></div><div class="card stack" style="margin-top:12px"><button class="btn secondary full" onclick="toggleManualPick()">'+icon('edit')+' Pick manually</button><div id="manualPickSection"></div></div></div>';
 }
 function rerollSuggest(){ var city=$('#suggestCity').value,week=$('#suggestWeek').value; state.rerollCount=(state.rerollCount||0)+1; var pairs=suggestPairs(state.vols,city,week,state.rerollCount,3); var el=$('#suggestResults'); if(!el) return; if(!pairs.length){ el.innerHTML='<div class="muted">'+t('admin.suggest.nopair')+'</div>'; return; } el.innerHTML=pairs.map(function(p){ var a=p[0],b=p[1]; return '<div class="card stack"><div class="row">'+avatarHTML(a)+'<div style="flex:1"><strong>'+esc(a.name)+'</strong><div class="muted">'+esc(langLabel(a))+' · '+esc(statusLabelVol(a))+'</div></div></div><div class="row">'+avatarHTML(b)+'<div style="flex:1"><strong>'+esc(b.name)+'</strong><div class="muted">'+esc(langLabel(b))+' · '+esc(statusLabelVol(b))+'</div></div></div><button class="btn full" onclick="assignPair(\''+esc(city)+'\',\''+esc(week)+'\',\''+esc(a.id)+'\',\''+esc(b.id)+'\')">'+t('admin.suggest.assign')+'</button></div>'; }).join(''); }
-function assignPair(cityId,weekStart,aId,bId,clearShiftId){ var id=cityId+'_'+weekStart; var weeks=makeWeeks(12); var w=null; for(var i=0;i<weeks.length;i++) if(weeks[i].start===weekStart) w=weeks[i]; var isCoordSelf=state.session&&state.session.role==='coordinator'; var newStatus=isCoordSelf?'approved':(clearShiftId?'pending_approval':'draft'); var data={id:id,cityId:cityId,weekStart:weekStart,weekEnd:addDays(weekStart,6),weekLabel:w?w.label:(t('shift.week')+' '+fmtRange(weekStart,addDays(weekStart,6))),pairIds:[aId,bId],status:newStatus}; return db.doc('schedules/'+id).set(data,{merge:true}).then(function(){ return db.collection('declines').where('shiftId','==',(clearShiftId||id)).get(); }).then(function(snap){ if(!snap||snap.empty) return; var batch=db.batch(); snap.forEach(function(d){batch.delete(d.ref);}); return batch.commit(); }).then(function(){ var el=document.getElementById('replaceOverlay'); if(el) el.remove(); logAudit('schedule.created','schedule',id,{pairIds:[aId,bId]}); toast(t('admin.suggest.assign')); }).catch(function(){ toast(t('error.generic')); }); }
-function adminReports(){ var total=state.schedules.filter(function(s){return s.status==='approved';}).length; var submitted=state.schedules.filter(function(s){return !!state.reports[s.id];}).length; var activeCount=state.vols.filter(function(v){return v.active;}).length; var pct=total?Math.round((submitted/total)*100):0; return '<div class="app"><div class="screen-head"><h2 class="h2">'+t('coord.reports.title')+'</h2><div class="home-actions">'+regionChip()+'</div></div><div class="stack"><div class="card"><div class="h3">'+t('coord.reports.coverage')+'</div><div style="font-size:2.4em;font-weight:800;color:var(--primary);line-height:1.1;margin-top:8px">'+pct+'%</div><div class="muted">'+submitted+' / '+total+'</div></div><div class="card"><div class="kv"><span>'+t('coord.reports.totalShifts')+'</span><span><strong>'+total+'</strong></span></div><div class="kv"><span>'+t('coord.reports.submitted')+'</span><span><strong>'+submitted+'</strong> / '+total+'</span></div><div class="kv"><span>'+t('coord.reports.active')+'</span><span><strong>'+activeCount+'</strong> / '+state.vols.length+'</span></div></div></div></div>'; }
+function assignPair(cityId,weekStart,aId,bId,clearShiftId){ var id=cityId+'_'+weekStart; if(!state.suggestRange) state.suggestRange=12;
+  var weeks=makeWeeks(state.suggestRange); var w=null; for(var i=0;i<weeks.length;i++) if(weeks[i].start===weekStart) w=weeks[i]; var isCoordSelf=state.session&&state.session.role==='coordinator'; var newStatus=isCoordSelf?'approved':(clearShiftId?'pending_approval':'draft'); var data={id:id,cityId:cityId,weekStart:weekStart,weekEnd:addDays(weekStart,6),weekLabel:w?w.label:(t('shift.week')+' '+fmtRange(weekStart,addDays(weekStart,6))),pairIds:[aId,bId],status:newStatus}; return db.doc('schedules/'+id).set(data,{merge:true}).then(function(){ return db.collection('declines').where('shiftId','==',(clearShiftId||id)).get(); }).then(function(snap){ if(!snap||snap.empty) return; var batch=db.batch(); snap.forEach(function(d){batch.delete(d.ref);}); return batch.commit(); }).then(function(){ var el=document.getElementById('replaceOverlay'); if(el) el.remove(); logAudit('schedule.created','schedule',id,{pairIds:[aId,bId]}); toast(t('admin.suggest.assign')); }).catch(function(){ toast(t('error.generic')); }); }
+function adminReports(){ var total=state.schedules.filter(function(s){return s.status==='approved';}).length; var submitted=state.schedules.filter(function(s){return !!state.reports[s.id];}).length; var activeCount=state.vols.filter(function(v){return v.active;}).length; var totalSeen=0; state.schedules.forEach(function(s){ if(s.status==='approved') totalSeen+=reportCount(state.reports[s.id]); }); var pct=total?Math.round((submitted/total)*100):0; return '<div class="app"><div class="screen-head"><h2 class="h2">'+t('coord.reports.title')+'</h2><div class="home-actions">'+regionChip()+'</div></div><div class="stack"><div class="card"><div class="h3">'+t('coord.reports.coverage')+'</div><div style="font-size:2.4em;font-weight:800;color:var(--primary);line-height:1.1;margin-top:8px">'+pct+'%</div><div class="muted">'+submitted+' / '+total+'</div></div><div class="card"><div class="kv"><span>'+t('coord.reports.totalShifts')+'</span><span><strong>'+total+'</strong></span></div><div class="kv"><span>'+t('coord.reports.submitted')+'</span><span><strong>'+submitted+'</strong> / '+total+'</span></div><div class="kv"><span>'+t('coord.reports.active')+'</span><span><strong>'+activeCount+'</strong> / '+state.vols.length+'</span></div><div class="kv"><span>Publishers seen</span><span><strong>'+totalSeen+'</strong></span></div></div></div></div>'; }
 
 /* ============ OWNER ============ */
 function renderOwner(){
@@ -2168,7 +2155,7 @@ function renderOwnerTab(){
     auditSection+=rows;
   }
   auditSection+='</div>';
-  return '<div class="app"><div class="screen-head"><h2 class="h2">Welcome, '+esc(firstName)+'</h2><div class="home-actions">'+regionChip()+'</div></div>'+statsHtml+broadcastBtn+hospSection+auditSection+'<button class="btn danger full" style="margin-top:16px" onclick="logout()">'+t('profile.logout')+'</button></div>';
+  return '<div class="app owner-tab"><div class="screen-head"><h2 class="h2">'+t('action.welcome',{name:esc(firstName)})+'</h2><div class="home-actions">'+regionChip()+'</div></div>'+statsHtml+broadcastBtn+hospSection+auditSection+'<button class="btn danger full" style="margin-top:16px" onclick="logout()">'+t('profile.logout')+'</button></div>';
 }
 function renderOwnerVolunteers(){
   var tab=state.ownerVolTab||'volunteers';
@@ -2209,10 +2196,10 @@ function renderOwnerVolunteers(){
 function renderOwnerProfile(){
   var langActive=state.lang, themeActive=state.theme, fontActive=state.font;
   var diagExpanded=state.expanded['ownerDiag'];
-  var diagHtml='<div class="card stack" style="margin-top:12px"><div class="row between" style="cursor:pointer" onclick="toggleExpand(\'ownerDiag\')"><strong>Diagnostics</strong>'+(diagExpanded?icon('chevronDown'):icon('chevronRight'))+'</div>';
-  if(diagExpanded){ diagHtml+='<button class="btn secondary small" onclick="sendTestNotification()">'+icon('bell')+' Send test notification</button>'; }
-  diagHtml+='</div>';
-  return '<div class="app"><div class="screen-head"><h2 class="h2">Owner</h2><div class="home-actions">'+regionChip()+'</div></div><div class="card stack"><h3 class="h3">'+t('profile.settings')+'</h3><div class="toggle-row"><label style="margin:0;color:var(--text-primary);font-size:1em;font-weight:700">'+t('profile.language')+'</label><div class="toggle-group"><button class="'+(langActive==='en'?'active':'')+'" onclick="setLang(\'en\')">'+t('profile.lang.en')+'</button><button class="'+(langActive==='es'?'active':'')+'" onclick="setLang(\'es\')">'+t('profile.lang.es')+'</button></div></div><div class="toggle-row"><label style="margin:0;color:var(--text-primary);font-size:1em;font-weight:700">'+t('profile.display')+'</label><div class="toggle-group"><button class="'+(themeActive==='light'?'active':'')+'" onclick="setTheme(\'light\')">'+t('profile.light')+'</button><button class="'+(themeActive==='dark'?'active':'')+'" onclick="setTheme(\'dark\')">'+t('profile.dark')+'</button></div></div><div class="toggle-row"><label style="margin:0;color:var(--text-primary);font-size:1em;font-weight:700">'+t('profile.textsize')+'</label><div class="toggle-group"><button class="'+(fontActive==='normal'?'active':'')+'" onclick="setFont(\'normal\')">'+t('profile.small')+'</button><button class="'+(fontActive==='large'?'active':'')+'" onclick="setFont(\'large\')">'+t('profile.big')+'</button><button class="'+(fontActive==='xlarge'?'active':'')+'" onclick="setFont(\'xlarge\')">'+t('profile.big')+'+</button></div></div></div>'+pushCardHTML(null)+diagHtml+'<button class="btn secondary full" style="margin-top:12px" onclick="openChangePasswordModal()">Change password</button><button class="btn danger full" style="margin-top:12px" onclick="logout()">'+t('profile.logout')+'</button></div>';
+  var diagHtml='';
+  
+  
+  return '<div class="app"><div class="screen-head"><h2 class="h2">Owner</h2><div class="home-actions">'+regionChip()+'</div></div><div class="card stack"><h3 class="h3">'+t('profile.settings')+'</h3><div class="toggle-row"><label style="margin:0;color:var(--text-primary);font-size:1em;font-weight:700">'+t('profile.language')+'</label><div class="toggle-group"><button class="'+(langActive==='en'?'active':'')+'" onclick="setLang(\'en\')">'+t('profile.lang.en')+'</button><button class="'+(langActive==='es'?'active':'')+'" onclick="setLang(\'es\')">'+t('profile.lang.es')+'</button></div></div><div class="toggle-row"><label style="margin:0;color:var(--text-primary);font-size:1em;font-weight:700">'+t('profile.display')+'</label><div class="toggle-group"><button class="'+(themeActive==='light'?'active':'')+'" onclick="setTheme(\'light\')">'+t('profile.light')+'</button><button class="'+(themeActive==='dark'?'active':'')+'" onclick="setTheme(\'dark\')">'+t('profile.dark')+'</button></div></div><div class="toggle-row"><label style="margin:0;color:var(--text-primary);font-size:1em;font-weight:700">'+t('profile.textsize')+'</label><div class="toggle-group"><button class="'+(fontActive==='normal'?'active':'')+'" onclick="setFont(\'normal\')">'+t('profile.small')+'</button><button class="'+(fontActive==='large'?'active':'')+'" onclick="setFont(\'large\')">'+t('profile.big')+'</button><button class="'+(fontActive==='xlarge'?'active':'')+'" onclick="setFont(\'xlarge\')">'+t('profile.big')+'+</button></div></div></div>'+pushCardHTML(null)+diagHtml+'<button class="btn secondary full" style="margin-top:12px" onclick="openChangePasswordModal()">Change password</button>' + '<div class="card stack" style="margin-top:12px"><button class="btn secondary full" onclick="showHowTo()">' + t('profile.howto') + '</button></div>' + '<button class="btn danger full" style="margin-top:12px" onclick="logout()">' + t('profile.logout') + '</button></div>';
 }
 function renderOwnerContent(){
   var coordRows=state.coords.map(function(c){ var isLead=false; if(c.lead) for(var i=0;i<(c.cities||[]).length;i++) if(c.lead[c.cities[i]]) isLead=true; var role=isLead?t('owner.lead'):t('owner.aux'); var citiesLabel=(c.cities&&c.cities.length)?c.cities.map(function(id){return cityObj(id).name;}).join(', '):'<span class="pill unconfirmed">'+t('owner.noCity')+'</span>'; return '<div class="kv"><span><strong>'+esc(c.name)+'</strong> <span class="pill info">'+esc(role)+'</span></span><span>'+esc(citiesLabel)+' <button class="btn secondary small" style="margin-left:8px;min-height:32px;padding:4px 8px;font-size:.8em" onclick="editCoordModal(\''+esc(c.id)+'\')">'+t('admin.vol.edit')+'</button> <button class="btn secondary small" style="margin-left:4px;min-height:32px;padding:4px 8px;font-size:.8em" onclick="resetCoordPw(\''+esc(c.id)+'\',\''+esc(c.name||'')+'\')">Reset password</button> <button class="btn secondary small" style="margin-left:4px;min-height:32px;padding:4px 8px;font-size:.8em" onclick="removeCoordRole(\''+esc(c.id)+'\')">'+t('owner.removeRole')+'</button></span></div>'; }).join('');
@@ -2276,7 +2263,7 @@ function removeCoordRole(cid){
   }).then(function(){
     return db.doc('coordinator_secrets/'+cid).delete().catch(function(){});
   }).then(function(){
-    return db.doc('directory/'+cid).delete().catch(function(){});
+    return db.doc('directory/'+cid).delete().catch(function(e){ console.warn('directory delete failed for '+cid+':', e && e.message); });
   }).then(function(){
     logAudit('coord.removed','coordinator',cid,{});
     toast(t('owner.roleRemoved'));
@@ -2284,6 +2271,8 @@ function removeCoordRole(cid){
 }
 function openAddCoordModal(){ var prev=document.getElementById('addCoordOverlay'); if(prev) prev.remove(); var overlay=document.createElement('div'); overlay.className='modal-bg'; overlay.id='addCoordOverlay'; overlay.onclick=function(e){if(e.target===overlay)overlay.remove();}; var checks=state.cities.map(function(city){ return '<label style="display:flex;align-items:center;gap:10px;margin:8px 0;color:var(--text-primary);font-weight:600"><input type="checkbox" id="ac_'+esc(city.id)+'" style="width:24px;height:24px;min-height:24px"> '+esc(city.name)+'</label>'; }).join(''); overlay.innerHTML='<div class="modal stack"><h2 class="h2">'+t('owner.addCoord')+'</h2><div><label>'+t('admin.vol.name')+'</label><input id="acName"></div><div><label>'+t('coord.phone')+'</label><input id="acPhone" type="tel"></div><div><label>'+t('coord.email')+'</label><input id="acEmail" type="email"></div><div><label>Temporary password</label><input id="acPass" type="password"></div><div class="muted">'+t('owner.cities')+'</div><div>'+checks+'</div><div><label>Rol</label><select id="acRole"><option value="aux">'+t('owner.aux')+'</option><option value="lead">'+t('owner.lead')+'</option></select></div><div class="row"><button class="btn full" onclick="createCoordinator()">'+t('common.save')+'</button><button class="btn secondary full" onclick="document.getElementById(\'addCoordOverlay\').remove()">'+t('common.cancel')+'</button></div></div>'; document.body.appendChild(overlay); }
 function createCoordinator(){
+  var __d=($('#acName')?$('#acName').value:'').trim().toLowerCase();
+  if(__d && (state.coords||[]).some(function(c){ return (c.name||'').trim().toLowerCase()===__d; })){ if(!confirm('A coordinator named "'+$('#acName').value+'" already exists. Create another anyway?')) return; }
   var name=$('#acName').value.trim();
   var phone=$('#acPhone').value.trim();
   var email=$('#acEmail').value.trim();
@@ -2455,53 +2444,82 @@ function showHowTo(){
     var cc = coord(state.session.coordinatorId);
     if(cc && cc.isOverseer) isOverseer = true;
   }
+  var es = state.lang==='es';
   var sections = [];
   if(role==='volunteer'){
-    sections = [
+    sections = es ? [
+      ['Tu próximo turno','La tarjeta superior en Inicio muestra tu próximo turno. Franja de color = confirmado. Toca para ver detalles.'],
+      ['Confirmar o rechazar','Toca "Confirmar turno" para confirmar. Toca "No puedo esa semana" si no puedes — reversible en cualquier momento.'],
+      ['Calendario Mi PVG','La pestaña Mi PVG muestra tus turnos, el calendario de la ciudad y el historial. Tus semanas están resaltadas en verde. Toca cualquier semana.'],
+      ['Fechas fuera','Perfil → Fechas fuera. Marca rangos en que estarás ausente. Cualquier turno que se cruce se rechaza automáticamente y el coordinador es notificado.'],
+      ['Turnos disponibles + recordatorios','Turnos Disponibles muestra semanas que necesitan a alguien — solicítalas. Activa las notificaciones push en Perfil para recordatorios y anuncios.']
+    ] : [
       ['Your next shift', 'Top card on Home shows your next shift. Colored stripe = confirmed. Tap for details.'],
-      ['Confirm or decline', 'Tap "Confirm shift" to confirm. Tap "I can\'t that week" if you can\'t \u2014 reversible anytime.'],
-      ['My PVG calendar', 'My PVG tab shows upcoming shifts, full-city calendar, past shifts. Your weeks highlighted green. Tap any week.'],
-      ['Away dates', 'Profile \u2192 Away Dates. Mark ranges you\'ll be out. Any shift overlapping that range is auto-declined and coordinator notified.'],
-      ['Open shifts + reminders', 'Open Shifts shows weeks needing someone \u2014 claim them. Enable Push in Profile for reminders + announcements.']
+      ['Confirm or decline', 'Tap "Confirm shift" to confirm. Tap "I can\'t that week" if you can\'t — reversible anytime.'],
+      ['My PVG calendar', 'My PVG tab shows upcoming shifts, full-city calendar, past shifts. Your weeks are highlighted green. Tap any week.'],
+      ['Away dates', 'Profile → Away Dates. Mark ranges you\'ll be out. Any shift overlapping that range is auto-declined and coordinator notified.'],
+      ['Open shifts + reminders', 'Open shifts shows weeks needing someone — claim them. Enable Push in Profile for reminders + announcements.']
     ];
   } else if(role==='coordinator' && isOverseer){
-    sections = [
+    sections = es ? [
+      ['Panel de Overseer','Cobertura %, ciudades con huecos, retención (activos/en riesgo/inactivos), relaciones hospitalarias (indicadores de capellán y personal).'],
+      ['Mensaje de la semana','Escribe un texto bíblico o nota. "Guardar y enviar push" notifica a TODOS los voluntarios, coordinadores y admins. "Limpiar" lo elimina para todos.'],
+      ['Aprobaciones','Huecos por ciudad (pendientes, rechazados, reportes faltantes). Toca una ciudad para expandir. Registro de auditoría al final = últimas 50 acciones.'],
+      ['Difusión','Envía en toda la región o a una ciudad. Destino: todos, voluntarios, coordinadores o admins.']
+    ] : [
       ['Overseer dashboard', 'Coverage %, cities with gaps, retention (active/drifting/inactive), hospital relationships (chaplain / staff treatment flags).'],
       ['This week\'s message', 'Write a Bible text or note. "Save & send push" notifies ALL volunteers + coordinators + admins. "Clear" removes from everyone.'],
       ['Approvals', 'Per-city gaps (pending, declined, missing reports). Tap a city to expand. Audit Log at bottom = last 50 actions.'],
       ['Broadcast', 'Send region-wide or to one city. Target: all users, volunteers, coordinators, or admins.']
     ];
   } else if(role==='coordinator'){
-    sections = [
+    sections = es ? [
+      ['Centro de Acción','Cobertura %, aprobaciones pendientes, necesita reemplazo, reportes faltantes. Toca una tarjeta para ir a esa sección.'],
+      ['Aprobaciones','Revisa horarios presentados por Admin. Aprueba o rechaza. Maneja solicitudes de voluntarios.'],
+      ['Horario','Aprueba/rechaza turnos, reemplaza pareja, cambia un compañero, descarga .ics / CSV / PDF.'],
+      ['De turno + anuncios','Inicio → márcalo de turno esta semana (los voluntarios ven tu contacto). Publica anuncios para tu ciudad. Aparecen en el Inicio del Voluntario hasta que los elimines.']
+    ] : [
       ['Action Center', 'Coverage %, pending approvals, needs replace, missing reports. Tap a card to jump to that section.'],
       ['Approvals', 'Review schedules presented by Admin. Approve or deny. Handle claim requests from volunteers.'],
       ['Schedule', 'Approve/deny shifts, replace pair, swap one partner, download .ics / CSV / PDF.'],
-      ['On-call + announcements', 'Home \u2192 mark yourself on-call this week (volunteers see your contact). Post announcements for your city. They appear on Volunteer Home until you delete them.']
+      ['On-call + announcements', 'Home → mark yourself on-call this week (volunteers see your contact). Post announcements for your city. They appear on Volunteer Home until you delete them.']
     ];
   } else if(role==='admin'){
-    sections = [
-      ['Suggest Pair', 'Auto (Reroll shows 3 valid pairs per city/week) or Manual (pick city \u2192 month/week \u2192 P1 \u2192 P2).'],
+    sections = es ? [
+      ['Sugerir Pareja','Auto (Volver a intentar muestra 3 parejas válidas por ciudad/semana) o Manual (elige ciudad → mes/semana → P1 → P2).'],
+      ['Horario','Presenta borradores al coordinador para aprobación. Reemplaza parejas en rechazo. Elimina horarios no usados.'],
+      ['Voluntarios','Agregar/editar/eliminar. Ver historial. Cambiar un teléfono actualiza la contraseña de Firebase Auth automáticamente.'],
+      ['Difusión + reportes','Difusión a todos / ciudad / rol. Envía reportes faltantes en nombre de voluntarios.']
+    ] : [
+      ['Suggest Pair', 'Auto (Reroll shows 3 valid pairs per city/week) or Manual (pick city → month/week → P1 → P2).'],
       ['Schedule', 'Present drafts to coordinator for approval. Replace pairs on decline. Delete unused schedules.'],
       ['Volunteers', 'Add/edit/delete. View history. Changing a phone auto-updates the Firebase Auth password.'],
       ['Broadcast + reports', 'Broadcast to all / city / role. Submit missing reports on behalf of volunteers.']
     ];
   } else if(role==='owner'){
-    sections = [
+    sections = es ? [
+      ['Pestaña Owner','Estadísticas del Centro de Acción (toca para detalle), Difusión, Editor de Hospitales, Registro de Auditoría. Botón "Limpiar admins duplicados" al final de la píldora Admins.'],
+      ['Pestaña Voluntarios','3 píldoras: Voluntarios / Coordinadores / Admins. Agregar, editar, quitar rol, reactivar, eliminar permanentemente.'],
+      ['Pestaña Perfil','Idioma / Pantalla / Fuente / Push / Diagnóstico (notificación de prueba) / Cambiar contraseña / Cerrar sesión.']
+    ] : [
       ['Owner tab', 'Action Center stats (tap for detail), Broadcast, Hospital Info editor, Audit Log. Clean duplicate admin docs at bottom of Admins pill.'],
       ['Volunteers tab', '3 pills: Volunteers / Coordinators / Admins. Add, edit, remove role, reactivate, permanently delete.'],
       ['Profile tab', 'Language / Display / Font / Push / Diagnostics (test notification) / Change password / Logout.']
     ];
   } else {
-    sections = [
+    sections = es ? [
+      ['Bienvenido','PVG Horario administra las semanas de visitación de pacientes para el Valle del Río Grande.'],
+      ['Roles','Voluntario — ve sus propios turnos. Coordinador — administra una ciudad. Admin — construye horarios. Propietario — control total.']
+    ] : [
       ['Welcome', 'PVG Scheduler manages patient visitation weeks for the Rio Grande Valley.'],
-      ['Roles', 'Volunteer \u2014 sees own shifts. Coordinator \u2014 manages a city. Admin \u2014 builds schedules. Owner \u2014 full control.']
+      ['Roles', 'Volunteer — sees own shifts. Coordinator — manages a city. Admin — builds schedules. Owner — full control.']
     ];
   }
   var prev=document.getElementById('howtoOverlay'); if(prev) prev.remove();
   var overlay=document.createElement('div');
   overlay.className='modal-bg'; overlay.id='howtoOverlay';
   overlay.onclick=function(e){ if(e.target===overlay) overlay.remove(); };
-  var html='<div class="modal stack"><h2 class="h2">'+t('howto.title')+'</h2><div class="muted">Guide for your role.</div>';
+  var html='<div class="modal stack"><h2 class="h2">'+t('howto.title')+'</h2>';
   sections.forEach(function(s){
     html+='<div class="card stack" style="padding:14px 16px"><div style="font-weight:700;font-size:0.95em">'+esc(s[0])+'</div><div class="muted" style="margin-top:4px;font-size:0.88em">'+esc(s[1])+'</div></div>';
   });
@@ -2512,9 +2530,25 @@ function showHowTo(){
 function maybeShowIOSTutorial(){ if(!isIOS()||isPWAInstalled()) return; if(localStorage.getItem('pvg.ios_tut_seen')==='1') return; showIOSTutorial(); }
 function showIOSTutorial(){ var prev=document.getElementById('iosTutOverlay'); if(prev) prev.remove(); var overlay=document.createElement('div'); overlay.className='modal-bg'; overlay.id='iosTutOverlay'; overlay.innerHTML='<div class="modal stack"><h2 class="h2">'+t('ios.title')+'</h2><p class="muted">'+t('ios.intro')+'</p><div class="ios-tutorial-step"><span class="ios-tutorial-num">1</span><div>'+t('ios.step1')+'</div></div><div class="ios-tutorial-step"><span class="ios-tutorial-num">2</span><div>'+t('ios.step2')+'</div></div><div class="ios-tutorial-step"><span class="ios-tutorial-num">3</span><div>'+t('ios.step3')+'</div></div><div class="row" style="margin-top:16px"><button class="btn secondary full" onclick="localStorage.setItem(\'pvg.ios_tut_seen\',\'1\');document.getElementById(\'iosTutOverlay\').remove()">'+t('ios.dontShow')+'</button><button class="btn full" onclick="document.getElementById(\'iosTutOverlay\').remove()">'+t('ios.gotIt')+'</button></div></div>'; document.body.appendChild(overlay); }
 function openReport(shiftId){ state.reportingShift=shiftId; renderReportModal(); }
-function renderReportModal(){ var prev=document.getElementById('reportOverlay'); if(prev) prev.remove(); var overlay=document.createElement('div'); overlay.className='modal-bg'; overlay.id='reportOverlay'; overlay.innerHTML='<div class="modal stack"><h2 class="h2">'+t('report.title')+'</h2><p class="muted">'+t('report.sub')+'</p><button class="btn full" onclick="submitReport(\'nopub\')">'+t('report.opt.nopub')+'</button><button class="btn full secondary" onclick="showCaseForm()">'+t('report.opt.case')+'</button><button class="btn full secondary" onclick="closeReport()">'+t('report.cancel')+'</button></div>'; document.body.appendChild(overlay); }
-function showCaseForm(){ var overlay=document.getElementById('reportOverlay'); if(!overlay) return; overlay.innerHTML='<div class="modal stack"><h2 class="h2">'+t('report.opt.case')+'</h2><div><label>'+t('report.caseCount')+'</label><input id="caseCount" type="number" min="1" value="1"></div><button class="btn full" onclick="submitCaseReport()">'+t('report.submit')+'</button><button class="btn full secondary" onclick="renderReportModal()">'+t('report.cancel')+'</button></div>'; }
-function submitReport(option){ var shiftId=state.reportingShift; var shift=null; for(var i=0;i<state.schedules.length;i++) if(state.schedules[i].id===shiftId) shift=state.schedules[i]; db.collection('reports').doc(shiftId).set({option:option,cityId:shift?shift.cityId:null,weekStart:shift?shift.weekStart:null,submittedBy:state.session.volunteerId||state.session.name||'admin',submittedAt:new Date().toISOString()}).then(function(){closeReport();toast(t('report.thanks'));}).catch(function(){toast(t('error.generic'));}); }
+function renderReportModal(){
+  var prev=document.getElementById('reportOverlay'); if(prev) prev.remove();
+  var shiftId=state.reportingShift;
+  var existing=shiftId?state.reports[shiftId]:null;
+  var overlay=document.createElement('div');
+  overlay.className='modal-bg'; overlay.id='reportOverlay';
+  overlay.innerHTML='<div class="modal stack"><h2 class="h2">'+t('report.title')+'</h2><p class="muted">'+t('report.sub')+'</p>'+
+    '<button class="btn full'+(existing&&existing.option==='nopub'?'':' secondary')+'" onclick="submitReport(\'nopub\')">'+t('report.opt.nopub')+'</button>'+
+    '<button class="btn full'+(existing&&existing.option==='case'?'':' secondary')+'" onclick="showCaseForm()">'+t('report.opt.case')+'</button>'+
+    '<button class="btn full secondary" onclick="closeReport()">'+t('report.cancel')+'</button></div>';
+  document.body.appendChild(overlay);
+}
+function showCaseForm(){
+  var overlay=document.getElementById('reportOverlay'); if(!overlay) return;
+  var existing=state.reports[state.reportingShift];
+  var cur=existing?reportCount(existing):1;
+  overlay.innerHTML='<div class="modal stack"><h2 class="h2">'+t('report.opt.case')+'</h2><div><label>'+t('report.caseCount')+'</label><input id="caseCount" type="number" min="1" value="'+esc(cur)+'"></div><button class="btn full" onclick="submitCaseReport()">'+t('report.submit')+'</button><button class="btn full secondary" onclick="renderReportModal()">'+t('report.cancel')+'</button></div>';
+}
+function submitReport(option){ var shiftId=state.reportingShift; var shift=null; for(var i=0;i<state.schedules.length;i++) if(state.schedules[i].id===shiftId) shift=state.schedules[i]; db.collection('reports').doc(shiftId).set({option:option,count:0,cityId:shift?shift.cityId:null,weekStart:shift?shift.weekStart:null,submittedBy:state.session.volunteerId||state.session.name||'admin',submittedAt:new Date().toISOString()}).then(function(){closeReport();toast(t('report.thanks'));}).catch(function(){toast(t('error.generic'));}); }
 function submitCaseReport(){ var count=parseInt($('#caseCount').value||'0',10)||0; if(count<1) return toast(t('admin.vol.errName')); var shiftId=state.reportingShift; var shift=null; for(var i=0;i<state.schedules.length;i++) if(state.schedules[i].id===shiftId) shift=state.schedules[i]; db.collection('reports').doc(shiftId).set({option:'case',count:count,cityId:shift?shift.cityId:null,weekStart:shift?shift.weekStart:null,submittedBy:state.session.volunteerId||state.session.name||'admin',submittedAt:new Date().toISOString()}).then(function(){closeReport();toast(t('report.thanks'));}).catch(function(){toast(t('error.generic'));}); }
 function closeReport(){ var el=document.getElementById('reportOverlay'); if(el) el.remove(); }
 function openReplaceModal(cityId,weekStart,shiftId){ state.replacement={cityId:cityId,weekStart:weekStart,shiftId:shiftId}; state.replaceReroll=0; renderReplaceModal(); }
@@ -2745,78 +2779,16 @@ function coordOverseerApprovals(c){
 /* PATCH12 HOTFIX filter */
 function filterOwnerRows(){ var q=(state.ownerSearch||'').toLowerCase(); document.querySelectorAll('#ownerList .kv').forEach(function(el){ var n=(el.getAttribute('data-name')||'').toLowerCase(); el.style.display=(!q||n.indexOf(q)!==-1)?'':'none'; }); }
 /* ============ PATCH12 PART2B — AWAY DATES ============ */
-function awayInitDraft(){ if(!state.awayDraft) state.awayDraft={from:'', to:'', note:''}; }
-function awayOnFrom(){ awayInitDraft(); var f=document.getElementById('awayFrom').value; var tEl=document.getElementById('awayTo'); state.awayDraft.from=f; if(!f) return; tEl.min=f; if(!tEl.value || tEl.value<f){ tEl.value=f; state.awayDraft.to=f; } awayUpdateUI(); }
-function awayOnTo(){ awayInitDraft(); var tEl=document.getElementById('awayTo'); state.awayDraft.to=tEl.value; awayUpdateUI(); }
-function awayOnNote(){ awayInitDraft(); state.awayDraft.note=document.getElementById('awayNote').value; }
-function awayUpdateUI(){
-  awayInitDraft();
-  var badge=document.getElementById('awayDayBadge');
-  var btn=document.getElementById('awayAddBtn');
-  var f=state.awayDraft.from; var t=state.awayDraft.to;
-  var valid=f && t && f<=t;
-  if(badge){
-    if(valid){
-      var days=daysBetween(f,t)+1;
-      badge.textContent=days===1?(state.lang==='es'?'1 d\u00eda fuera':'1 day away'):(state.lang==='es'?days+' d\u00edas fuera':days+' days away');
-      badge.style.display='inline-flex';
-    } else { badge.style.display='none'; }
-  }
-  if(btn) btn.disabled=!valid;
-}
-function checkAwayCollisions(v, from, to){
-  var today=todayInTZ(); var out=[];
-  state.schedules.forEach(function(s){
-    if(s.status!=='approved') return;
-    if(s.weekEnd<today) return;
-    if(safePairIds(s).indexOf(v.id)===-1) return;
-    if(to<s.weekStart || from>s.weekEnd) return;
-    out.push(s);
-  });
-  return out;
-}
-function declineShiftSilent(shiftId, volId){
-  return db.doc('declines/'+shiftId+'_'+volId).set({shiftId:shiftId,volId:volId,createdAt:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){
-    var u={}; u['confirmedBy.'+volId]=firebase.firestore.FieldValue.delete();
-    return db.doc('schedules/'+shiftId).update(u).catch(function(){});
-  });
-}
-function awayAdd(){
-  if(!state.session||state.session.role!=='volunteer') return;
-  var v=vol(state.session.volunteerId); if(!v) return;
-  var f=state.awayDraft.from; var t=state.awayDraft.to;
-  if(!f||!t||f>t) return toast(state.lang==='es'?'Fechas inv\u00e1lidas':'Invalid dates');
-  var id='aw_'+Date.now();
-  var newList=(v.awayDates||[]).concat([{id:id, from:f, to:t, note:(state.awayDraft.note||'').trim()}]);
-  newList.sort(function(a,b){ return a.from.localeCompare(b.from); });
-  var collisions=checkAwayCollisions(v, f, t);
-  state.awayDraft={from:'', to:'', note:''};
-  return db.doc('volunteers/'+v.id).update({awayDates:newList}).then(function(){
-    if(collisions.length){
-      return Promise.all(collisions.map(function(s){ return declineShiftSilent(s.id, v.id); })).then(function(){
-        toast(state.lang==='es'?'Fechas guardadas. '+collisions.length+' turno(s) rechazado(s).':'Away dates saved. '+collisions.length+' shift(s) auto-declined.');
-      });
-    } else {
-      toast(state.lang==='es'?'Fechas guardadas':'Away dates saved');
-    }
-  }).catch(function(){ toast(t('error.generic')); });
-}
-function awayRemove(id){
-  if(!state.session||state.session.role!=='volunteer') return;
-  var v=vol(state.session.volunteerId); if(!v) return;
-  var newList=(v.awayDates||[]).filter(function(d){ return d.id!==id; });
-  return db.doc('volunteers/'+v.id).update({awayDates:newList}).then(function(){
-    toast(state.lang==='es'?'Fecha eliminada':'Away date removed');
-  }).catch(function(){ toast(t('error.generic')); });
-}
-function formatAwayRange(from, to){
-  var loc=state.lang==='es'?'es-MX':'en-US';
-  var d1=parseDateParts(from), d2=parseDateParts(to);
-  var f1=d1.toLocaleDateString(loc,{month:'short',day:'numeric',year:'numeric'});
-  if(from===to) return f1;
-  var f2=d2.toLocaleDateString(loc,{month:'short',day:'numeric',year:'numeric'});
-  return f1+' \u2013 '+f2;
-}
+
+
+
+
+
+
+
+
+
+
 /* ============ PATCH12 PART2B — AWAY DATES ============ */
 function awayInitDraft(){ if(!state.awayDraft) state.awayDraft={from:'', to:'', note:''}; }
 function awayOnFrom(){ awayInitDraft(); var f=document.getElementById('awayFrom').value; var tEl=document.getElementById('awayTo'); state.awayDraft.from=f; if(!f) return; tEl.min=f; if(!tEl.value || tEl.value<f){ tEl.value=f; state.awayDraft.to=f; } awayUpdateUI(); }
